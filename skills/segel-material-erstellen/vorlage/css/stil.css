@@ -2,11 +2,13 @@
    Farben nur über Variablen. Die Akzentfarbe ist für Handlungsaufforderungen reserviert (Leitfaden C3).
    Anpassung gegenüber Lernpaket-Kompass v1.2: Dark Mode. Er folgt der Systemeinstellung, der Knopf Hell/Dunkel im Kopf
    schaltet um (engine.js). Gedruckt wird immer hell. Schrift auf --ink- bzw. --accent-Flächen über --on-ink/--on-accent,
-   Eingabefelder über --feld – keine festen Farben, auch nicht in inhalt.js. */
+   Eingabefelder über --feld – keine festen Farben, auch nicht in inhalt.js.
+   Anpassung gegenüber Lernpaket-Kompass v1.2: --ok als kräftiges helles Grün, damit es sich auch bei
+   Rot-Grün-Schwäche über die Helligkeit vom Rot unterscheidet; grüne Schrift über --ok-text (--ok ist für Text zu hell). */
 :root{
   color-scheme:light; --on-ink:#ffffff; --on-accent:#ffffff; --feld:#ffffff;
   --bg:#eef2f8; --card:#ffffff; --card2:#f6f8fc; --ink:#1b2333; --ink-soft:#4a5568; --muted:#6b7588; --line:#dbe2ec;
-  --accent:#2f6fde; --accent-soft:#e3ecfd; --ok:#1f9d55; --ok-soft:#e2f5e9; --bad:#d64545; --bad-soft:#fde8e8;
+  --accent:#2f6fde; --accent-soft:#e3ecfd; --ok:#22c55e; --ok-soft:#dcfce7; --ok-text:#15803d; --bad:#d64545; --bad-soft:#fde8e8;
   --warn:#b67d00; --warn-soft:#fff3d1; --canvas:#fbfcfe; --grid:#e6ebf3;
   --shadow:0 1px 2px rgba(20,30,50,.06),0 6px 20px rgba(20,30,50,.07); --r:14px;
 }
@@ -14,7 +16,7 @@
   :root:not([data-theme="light"]){
     color-scheme:dark;
     --bg:#0f141c; --card:#171d28; --card2:#1e2533; --ink:#e6eaf2; --ink-soft:#b3bccb; --muted:#8d97a8; --line:#2e3747;
-    --accent:#5b95f5; --accent-soft:#1a2944; --ok:#3ccf7e; --ok-soft:#13301f; --bad:#f07070; --bad-soft:#3a1b1d;
+    --accent:#5b95f5; --accent-soft:#1a2944; --ok:#4ade80; --ok-soft:#166534; --ok-text:#4ade80; --bad:#f07070; --bad-soft:#3a1b1d;
     --warn:#e2ab34; --warn-soft:#342a10; --canvas:#131925; --grid:#273041;
     --shadow:0 1px 2px rgba(0,0,0,.45),0 6px 20px rgba(0,0,0,.35);
     --on-ink:#0f141c; --on-accent:#0b1220; --feld:#10151e;
@@ -24,7 +26,7 @@
   :root[data-theme="dark"]{
     color-scheme:dark;
     --bg:#0f141c; --card:#171d28; --card2:#1e2533; --ink:#e6eaf2; --ink-soft:#b3bccb; --muted:#8d97a8; --line:#2e3747;
-    --accent:#5b95f5; --accent-soft:#1a2944; --ok:#3ccf7e; --ok-soft:#13301f; --bad:#f07070; --bad-soft:#3a1b1d;
+    --accent:#5b95f5; --accent-soft:#1a2944; --ok:#4ade80; --ok-soft:#166534; --ok-text:#4ade80; --bad:#f07070; --bad-soft:#3a1b1d;
     --warn:#e2ab34; --warn-soft:#342a10; --canvas:#131925; --grid:#273041;
     --shadow:0 1px 2px rgba(0,0,0,.45),0 6px 20px rgba(0,0,0,.35);
     --on-ink:#0f141c; --on-accent:#0b1220; --feld:#10151e;
@@ -45,7 +47,7 @@ p{margin:.4rem 0 .7rem}
 .druckfuss{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
 .fortschritt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:.85rem;background:var(--card2);border:1px solid var(--line);color:var(--ink-soft)}
-.chip.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.chip.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok-text)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px}
 .tabs button{flex:0 0 auto}
 .tabs button.aktiv{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
@@ -61,7 +63,7 @@ main:focus,main[tabindex]:focus-visible{outline:none}
 .liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .liste button{width:100%;text-align:left;display:flex;gap:8px;align-items:flex-start}
 .liste button.aktiv{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
-.liste .haken{min-width:1.2em;color:var(--ok);font-weight:700}
+.liste .haken{min-width:1.2em;color:var(--ok-text);font-weight:700}
 button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:8px 12px;min-height:40px}
 button:hover{border-color:var(--ink-soft)}
 button:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
