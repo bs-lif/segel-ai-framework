@@ -3,12 +3,12 @@
    Anpassung gegenüber Lernpaket-Kompass v1.2: Dark Mode. Er folgt der Systemeinstellung, der Knopf Hell/Dunkel im Kopf
    schaltet um (engine.js). Gedruckt wird immer hell. Schrift auf --ink- bzw. --accent-Flächen über --on-ink/--on-accent,
    Eingabefelder über --feld – keine festen Farben, auch nicht in inhalt.js.
-   Anpassung gegenüber Lernpaket-Kompass v1.2: --ok als kräftiges helles Grün, damit es sich auch bei
-   Rot-Grün-Schwäche über die Helligkeit vom Rot unterscheidet; grüne Schrift über --ok-text (--ok ist für Text zu hell). */
+   Anpassung gegenüber Lernpaket-Kompass v1.2 (Rot-Grün-Schwäche): Light Mode mit Original-Grün, aber satterem Rot
+   (--bad #dc2626, Fläche #fecaca – das blasse Original wirkte grau/beige); Dark Mode mit hellerem Grün. Grüne Schrift über --ok-text. */
 :root{
   color-scheme:light; --on-ink:#ffffff; --on-accent:#ffffff; --feld:#ffffff;
   --bg:#eef2f8; --card:#ffffff; --card2:#f6f8fc; --ink:#1b2333; --ink-soft:#4a5568; --muted:#6b7588; --line:#dbe2ec;
-  --accent:#2f6fde; --accent-soft:#e3ecfd; --ok:#22c55e; --ok-soft:#dcfce7; --ok-text:#15803d; --bad:#d64545; --bad-soft:#fde8e8;
+  --accent:#2f6fde; --accent-soft:#e3ecfd; --ok:#1f9d55; --ok-soft:#e2f5e9; --ok-text:#1f9d55; --bad:#dc2626; --bad-soft:#fecaca;
   --warn:#b67d00; --warn-soft:#fff3d1; --canvas:#fbfcfe; --grid:#e6ebf3;
   --shadow:0 1px 2px rgba(20,30,50,.06),0 6px 20px rgba(20,30,50,.07); --r:14px;
 }
