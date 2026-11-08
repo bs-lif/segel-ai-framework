@@ -5,7 +5,7 @@
    Eingabefelder über --feld – keine festen Farben, auch nicht in inhalt.js.
    Anpassung gegenüber Lernpaket-Kompass v1.2 (Rot-Grün-Schwäche): Light Mode mit Original-Grün, aber satterem Rot
    (--bad #dc2626, Fläche #fecaca – das blasse Original wirkte grau/beige); Dark Mode mit hellerem Grün.
-   Hinweis (warn) in hellem Gelb statt Ocker/Braun, im Dark Mode als helle Box mit dunkler Schrift (--warn-ink) – Ocker wirkte wie Falsch-Rot. Grüne Schrift über --ok-text. */
+   Hinweis (warn) in hellem Gelb statt Ocker/Braun, im Dark Mode dunkle Fläche mit gelbem Rand und gelber Schrift (--warn-ink) – Ocker wirkte wie Falsch-Rot. Grüne Schrift über --ok-text. */
 :root{
   color-scheme:light; --on-ink:#ffffff; --on-accent:#ffffff; --feld:#ffffff;
   --bg:#eef2f8; --card:#ffffff; --card2:#f6f8fc; --ink:#1b2333; --ink-soft:#4a5568; --muted:#6b7588; --line:#dbe2ec;
@@ -18,7 +18,7 @@
     color-scheme:dark;
     --bg:#0f141c; --card:#171d28; --card2:#1e2533; --ink:#e6eaf2; --ink-soft:#b3bccb; --muted:#8d97a8; --line:#2e3747;
     --accent:#5b95f5; --accent-soft:#1a2944; --ok:#4ade80; --ok-soft:#166534; --ok-text:#4ade80; --bad:#f07070; --bad-soft:#3a1b1d;
-    --warn:#fde047; --warn-soft:#fde68a; --warn-text:#1b2333; --warn-ink:#1b2333; --canvas:#131925; --grid:#273041;
+    --warn:#facc15; --warn-soft:#26240f; --warn-text:#fde68a; --warn-ink:#fde68a; --canvas:#131925; --grid:#273041;
     --shadow:0 1px 2px rgba(0,0,0,.45),0 6px 20px rgba(0,0,0,.35);
     --on-ink:#0f141c; --on-accent:#0b1220; --feld:#10151e;
   }
@@ -28,7 +28,7 @@
     color-scheme:dark;
     --bg:#0f141c; --card:#171d28; --card2:#1e2533; --ink:#e6eaf2; --ink-soft:#b3bccb; --muted:#8d97a8; --line:#2e3747;
     --accent:#5b95f5; --accent-soft:#1a2944; --ok:#4ade80; --ok-soft:#166534; --ok-text:#4ade80; --bad:#f07070; --bad-soft:#3a1b1d;
-    --warn:#fde047; --warn-soft:#fde68a; --warn-text:#1b2333; --warn-ink:#1b2333; --canvas:#131925; --grid:#273041;
+    --warn:#facc15; --warn-soft:#26240f; --warn-text:#fde68a; --warn-ink:#fde68a; --canvas:#131925; --grid:#273041;
     --shadow:0 1px 2px rgba(0,0,0,.45),0 6px 20px rgba(0,0,0,.35);
     --on-ink:#0f141c; --on-accent:#0b1220; --feld:#10151e;
   }
