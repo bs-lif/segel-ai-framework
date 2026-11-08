@@ -1,4 +1,5 @@
-/* Anpassung gegenüber Lernpaket-Kompass v1.2: In allen angezeigten Texten heißt Teil ③ „Abschlusscheck“ statt „(Kompetenz-)Nachweis“ (Begriff des Frameworks). */
+/* Anpassung gegenüber Lernpaket-Kompass v1.2: Dark Mode (folgt der Systemeinstellung, Knopf Hell/Dunkel im Kopf und im Tafelbild schaltet um, Wahl im Browser gemerkt; Druck immer hell).
+   Anpassung gegenüber Lernpaket-Kompass v1.2: In allen angezeigten Texten heißt Teil ③ „Abschlusscheck“ statt „(Kompetenz-)Nachweis“ (Begriff des Frameworks). */
 /* =====================================================================
    Lernpaket-Engine (Lernpaket-Kompass) – setzt den Leitfaden technisch um.
    Diese Datei wird NICHT pro Paket verändert. Inhalte stehen in js/inhalt.js.
@@ -712,7 +713,7 @@
     for (var i = 0; i < document.styleSheets.length; i++) { try { var rs = document.styleSheets[i].cssRules; for (var j = 0; j < rs.length; j++) css += rs[j].cssText + '\n'; } catch (_) {} }
     var w = null; try { w = window.open('', '_blank'); } catch (_) {}
     if (!w) { window.print(); return; }
-    w.document.write('<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>' + esc(titel) + '</title><style>' + css + ' body{margin:20px;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact} .seitenumbruch{break-before:page}</style></head><body>' + html + '</body></html>');
+    w.document.write('<!DOCTYPE html><html lang="de" data-theme="light"><head><meta charset="utf-8"><title>' + esc(titel) + '</title><style>' + css + ' body{margin:20px;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact} .seitenumbruch{break-before:page}</style></head><body>' + html + '</body></html>');
     w.document.close(); setTimeout(function () { try { w.focus(); w.print(); } catch (_) {} }, 300);
   }
   function vAbschluss() {
@@ -829,6 +830,35 @@
     return 'Lernpaket „' + (P.titel || '') + '“' + (P.version ? ' · Version ' + P.version : '') + ' · gedruckt am ' + new Date().toLocaleDateString('de-DE');
   }
 
+  /* ---------- Dark Mode (Anpassung gegenüber Kompass v1.2) ---------- */
+  // Ohne gespeicherte Wahl folgt das Paket der Systemeinstellung. Die Wahl ist eine Bequemlichkeit
+  // im Browser (localStorage, alle Pakete gemeinsam), kein Lernstand und nichts für SCORM.
+  var THEMA_KEY = 'segel-thema';
+  function themaDunkel() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (_) { return false; }
+  }
+  function themaKnopfText() {
+    var b = document.getElementById('themaKnopf'); if (!b) return;
+    var d = themaDunkel();
+    b.setAttribute('aria-pressed', d ? 'true' : 'false');
+    b.title = d ? 'Hell anzeigen' : 'Dunkel anzeigen';
+  }
+  function themaUmschalten() {
+    var neu = themaDunkel() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', neu);
+    try { localStorage.setItem(THEMA_KEY, neu); } catch (_) {}
+    themaKnopfText();
+  }
+  (function themaStart() {
+    try { var t = localStorage.getItem(THEMA_KEY); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (_) {}
+    var kopf = document.querySelector('.kopf');
+    if (kopf && !document.getElementById('themaKnopf')) kopf.appendChild(el('button', { type: 'button', id: 'themaKnopf', class: 'thema-knopf noprint', 'aria-label': 'Hell oder dunkel anzeigen', html: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="display:block"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>', onclick: themaUmschalten }));
+    themaKnopfText();
+    try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themaKnopfText); } catch (_) {}
+  })();
+
   /* ---------- Schnittstelle für automatische Tests ---------- */
   window.LERNPAKET = {
     version: '1.2',
@@ -837,7 +867,8 @@
     ansicht: function () { return ANSICHT; },
     zeige: zeige,
     aktuelleTeile: function () { return testHaken; },
-    scormAktiv: SC.aktiv
+    scormAktiv: SC.aktiv,
+    thema: themaUmschalten
   };
 
   render();

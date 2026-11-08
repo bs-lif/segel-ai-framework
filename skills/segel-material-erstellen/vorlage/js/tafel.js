@@ -18,6 +18,7 @@
    (engine.js ruft TAFEL.startKarte() auf), Adresse index.html#tafel
    (Präsentation) bzw. #tafel-3 (ab Szene 3).
    Speichert nichts: kein suspend_data, kein localStorage, keine SCORM-Werte.
+   Ausnahme (Anpassung gegenüber Kompass v1.2): Der Knopf Hell/Dunkel ruft LERNPAKET.thema() der Engine, die nur die Anzeige-Wahl merkt.
    Einbinden VOR engine.js; nutzt window.LERNPAKET nur für Stationslinks.
    ===================================================================== */
 (function () {
@@ -53,6 +54,7 @@
         D.punkte, D.titel,
         el('div', { class: 'tafel-rechts' }, [
           el('button', { type: 'button', class: 'tafel-mini', title: 'Tastenkürzel (?)', 'aria-label': 'Tastenkürzel anzeigen', text: '⌨', onclick: function () { D.hilfe.hidden = !D.hilfe.hidden; } }),
+          el('button', { type: 'button', class: 'tafel-mini', title: 'Hell/Dunkel', 'aria-label': 'Hell oder dunkel anzeigen', html: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="display:block"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>', onclick: function () { if (window.LERNPAKET && window.LERNPAKET.thema) window.LERNPAKET.thema(); } }),  // Anpassung gegenüber Kompass v1.2: Dark Mode
           el('button', { type: 'button', class: 'tafel-mini', title: 'Vollbild (F)', 'aria-label': 'Vollbild', text: '⛶', onclick: vollbild }),
           el('button', { type: 'button', class: 'tafel-mini', title: 'Schließen (Esc)', 'aria-label': 'Tafelbild schließen', text: '✕', onclick: schliessen })
         ])

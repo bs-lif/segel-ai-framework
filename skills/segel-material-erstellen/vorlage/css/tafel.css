@@ -6,7 +6,7 @@ html.tafel-offen,html.tafel-offen body{overflow:hidden}
 .tafel-kopf{display:flex;align-items:center;gap:12px;padding:10px 14px 6px}
 .tafel-punkte{display:flex;gap:6px;flex-wrap:wrap}
 .tafel-punkte button{min-width:44px;min-height:44px;border-radius:999px;font-weight:800;padding:0 10px}
-.tafel-punkte button.aktiv{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tafel-punkte button.aktiv{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .tafel-titel{flex:1;font-weight:700;font-size:1.15rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tafel-rechts{display:flex;gap:6px;margin-left:auto}
 .tafel-mini{min-width:44px;min-height:44px;font-size:1.15rem;padding:0 10px}
@@ -23,9 +23,9 @@ html.tafel-offen,html.tafel-offen body{overflow:hidden}
 .tafel-werkzeuge{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:center}
 .tafel-allg{display:flex;gap:8px}
 .tafel-werkzeuge button,.tafel-allg button{min-height:48px;font-size:1.05rem;padding:6px 14px}
-.tafel button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tafel button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .tafel-nav{min-width:64px;min-height:56px;font-size:2rem;line-height:1;font-weight:700;padding:0 14px}
-.tafel-weiter{background:var(--accent);border-color:var(--accent);color:#fff}
+.tafel-weiter{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .tafel-weiter:hover{filter:brightness(1.07)}
 .tafel-stift{position:absolute;pointer-events:none;z-index:2}
 .tafel.stift-an .tafel-stift{pointer-events:auto;cursor:crosshair;touch-action:none}

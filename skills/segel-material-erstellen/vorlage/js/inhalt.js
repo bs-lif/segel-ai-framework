@@ -56,7 +56,7 @@ function bitSchalter(box, opt) {
       b.querySelector('b').textContent = bits[i];
       b.setAttribute('aria-pressed', bits[i] ? 'true' : 'false');
       b.style.background = bits[i] ? 'var(--ink)' : '';
-      b.style.color = bits[i] ? '#fff' : '';
+      b.style.color = bits[i] ? 'var(--on-ink)' : '';
     });
     summe.innerHTML = opt.zeigeSumme ? 'Binär: <b>' + bits.join('') + '</b> · Dezimal: <b>' + wert() + '</b>' : 'Binär: <b>' + bits.join('') + '</b>';
     if (opt.ziel !== undefined && wert() === opt.ziel && opt.beiTreffer) opt.beiTreffer();

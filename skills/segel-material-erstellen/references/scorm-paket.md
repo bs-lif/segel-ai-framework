@@ -47,7 +47,8 @@ Pakete grundsätzlich für SeGeL bauen und so gliedern, dass einzelne Stationen 
 | Ohne Lernplattform | läuft lokal (`index.html` öffnen), Fortschritt dann im Browser |
 | Geräte | Zielgerät im Steckbrief; auf Tablets Antippen statt nur Ziehen, Ziele mindestens 40 px |
 | Barrierefreiheit | Tastaturbedienung, Kontrast, Alternativtexte, skalierbare Schrift, Information nie nur über Farbe oder nur über Ton; Gesprochenes immer auch als Text; Glossar |
-| Tafelbild (optional) | `js/tafel.js`, Daten in `PAKET.tafel`; Pfeiltasten und Presenter, Schaltflächen mindestens 48 px, lesbar am Beamer; schreibt keine SCORM-Werte, kein `suspend_data`, kein `localStorage` |
+| Tafelbild (optional) | `js/tafel.js`, Daten in `PAKET.tafel`; Pfeiltasten und Presenter, Schaltflächen mindestens 48 px, lesbar am Beamer; schreibt keine SCORM-Werte, kein `suspend_data`, kein `localStorage` (Ausnahme: der Knopf Hell/Dunkel nutzt die Umschaltung der Engine) |
+| Hell/Dunkel | Dark Mode nach Systemeinstellung, Knopf Hell/Dunkel im Kopf und im Tafelbild; Wahl als Bequemlichkeit im `localStorage` (`segel-thema`, kein Lernstand); Druck immer hell. Abweichung gegenüber Kompass v1.2 |
 | Datenschutz | keine Daten an Dritte, kein Tracking, keine Konten außerhalb der Lernplattform; Merkblatt-Einträge nicht dauerhaft speichern |
 | Qualität | `pruefe_paket.py` (alle Aufgaben mit Musterlösung lösbar, Datenübergabe, Wiedereinstieg); Test in der echten Lernplattform vor dem ersten Einsatz |
 
