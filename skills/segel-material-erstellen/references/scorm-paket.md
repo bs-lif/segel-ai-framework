@@ -14,7 +14,9 @@ Jedes Paket folgt demselben Grundmuster. Einheitlichkeit hat eigenen Nutzen: Ler
 | ③ Abschlusscheck | Können zeigen | Teil A: Handlungsaufgabe in neuer Situation, ohne Tipps; Teil B: Fragen aus einem Pool, zwei je Lernziel pro Versuch, gemischt; bestanden ab 80 %; beliebig oft wiederholbar, bestes Ergebnis zählt; keine Prüfung im rechtlichen Sinn |
 | 4 Abschluss | Sichern, Transfer | Auswertung je Lernziel mit Empfehlung; Selbsteinschätzung nachher; Merkblatt zum Ergänzen mit PDF und Selbsttest; Ergebnis als PDF |
 
-**Zum Begriff:** Der Kompass nennt Teil ③ „Kompetenznachweis“. Bei SeGeL bedeutet „Kompetenznachweis“ etwas anderes. Im Framework heißt Teil ③ deshalb **Abschlusscheck**; die Anzeige in `vorlage/js/engine.js` ist entsprechend angepasst (einzige Änderung an der Engine). Der Feldname in `inhalt.js` bleibt `nachweis`.
+**Zum Begriff:** Der Kompass nennt Teil ③ „Kompetenznachweis“. Bei SeGeL bedeutet „Kompetenznachweis“ etwas anderes. Im Framework heißt Teil ③ deshalb **Abschlusscheck**; die Anzeige in `vorlage/js/engine.js` ist entsprechend angepasst. Der Feldname in `inhalt.js` bleibt `nachweis`.
+
+**Änderungen an der Engine gegenüber Kompass v1.2** (nur im Framework, nie im einzelnen Paket): Bezeichnung „Abschlusscheck“ (s. o.); ✓/✗-Kennzeichnung und weitere Fixes aus v0.3.2; die Startseite des Abschlusschecks nennt offene Übungen beim Namen und verlinkt sie, statt nur ihre Anzahl zu melden (v0.3.3, als Rückmeldung an PK gemeldet, entfällt, sobald PK es übernimmt).
 
 **Größe:** Ein Paket deckt ein Thema ab, das sich in einem Satz benennen lässt; mehr als etwa acht Stationen → zwei Pakete. Lerneinheiten von 30–45 Minuten, jede mit Orientierung am Anfang und Abschluss (Kurz-Check oder Zusammenfassung) am Ende.
 

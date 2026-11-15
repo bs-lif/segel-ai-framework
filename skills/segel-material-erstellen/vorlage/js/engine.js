@@ -653,8 +653,13 @@
         el('li', { html: 'Bestanden ab <b>' + BESTEHEN + ' %</b>. Du kannst den Abschlusscheck beliebig oft wiederholen, das beste Ergebnis zählt.' }),
         el('li', { html: 'Feedback zu jeder Frage bekommst du nach dem Abgeben.' })
       ].filter(function (x) { return x.innerHTML; })));
-      var offen = UEBUNGEN.filter(function (u) { return !S.ue[u.id]; }).length;
-      if (offen) c.appendChild(msg('Empfehlung: Du hast noch ' + offen + ' Übung(en) offen. Du kannst trotzdem starten.', 'warn'));
+      // SeGeL-Abweichung (bis PK das übernimmt): offene Übungen beim Namen nennen und verlinken
+      var offen = UEBUNGEN.map(function (u, i) { return { u: u, i: i }; }).filter(function (x) { return !S.ue[x.u.id]; });
+      if (offen.length) {
+        var om = msg('Empfehlung: Noch offen ' + (offen.length > 1 ? 'sind ' : 'ist ') + offen.map(function (x) { return '<a href="#" data-ue="' + x.i + '">Übung ' + (x.i + 1) + ' „' + esc(x.u.titel) + '“</a>'; }).join(', ') + '. Du kannst trotzdem starten.', 'warn');
+        om.querySelectorAll('a[data-ue]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); zeige('ueben', +a.getAttribute('data-ue')); }); });
+        c.appendChild(om);
+      }
       if (S.n) c.appendChild(el('p', { class: 'klein', text: 'Bisherige Versuche: ' + S.n + ' · bestes Ergebnis: ' + S.best + ' %' }));
       leiste('Bereit? Nimm dir etwa ' + (NW.dauer || '20 Minuten') + ' Zeit.', S.n ? 'Abschlusscheck erneut starten →' : 'Abschlusscheck starten →', function () {
         nwLauf = { phase: NW.teilA ? 'A' : 'B', fragen: ziehen(), a: null, w: [] };
