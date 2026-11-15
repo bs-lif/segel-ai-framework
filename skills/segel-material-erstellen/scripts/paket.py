@@ -53,7 +53,8 @@ def zippen(a):
         b = re.search(r'bestehen:\s*(\d+)', s)
         if b:
             t = re.sub(r'<adlcp:masteryscore>\d*</adlcp:masteryscore>', f'<adlcp:masteryscore>{b.group(1)}</adlcp:masteryscore>', t)
-        ti = re.search(r"titel:\s*'((?:[^'\\]|\\.)*)'", s)
+        k = re.search(r'\bPAKET\s*=', s)  # Titel erst ab dem PAKET-Objekt suchen, nicht in Hilfsfunktionen davor
+        ti = re.search(r"titel:\s*'((?:[^'\\]|\\.)*)'", s[k.start() if k else 0:])
         if ti:
             t = re.sub(r'<title>[^<]*</title>', f'<title>{escape(ti.group(1))}</title>', t)
         v = re.search(r"\bversion:\s*'(\d+\.\d+(?:\.\d+)?)'", s)

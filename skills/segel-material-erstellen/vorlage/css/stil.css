@@ -98,6 +98,13 @@ details summary{cursor:pointer;font-weight:600}
 input[type=text],input[type=number],textarea,select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--feld);color:var(--ink)}
 .frage .zuordnen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;align-items:center}
 .frage .zuordnen select{width:100%}
+.frage .zfeld{display:flex;gap:6px;align-items:center}
+.kennz{font-weight:700;min-width:1em}
+.kennz.ok{color:var(--ok-text,var(--ok))}
+.kennz.bad{color:var(--bad)}
+.frage label.opt.richtig::after{content:'✓';margin-left:auto;padding-left:8px;font-weight:700;color:var(--ok-text,var(--ok))}
+.frage label.opt.falsch::after{content:'✗';margin-left:auto;padding-left:8px;font-weight:700;color:var(--bad)}
+input[type=text]{width:min(100%,22em);box-sizing:border-box}
 .frage .knoepfe{display:flex;gap:8px;margin-top:.6rem;flex-wrap:wrap}
 .hotspot svg{width:100%;max-width:560px;height:auto;display:block;touch-action:manipulation}
 .hotspot .bereich{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer}
@@ -123,7 +130,7 @@ input[type=text],input[type=number],textarea,select{font:inherit;border:1px soli
 .merk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px}
 @media (max-width:700px){.merk{grid-template-columns:1fr}}
 .merk textarea{width:100%;min-height:2.6em}
-.muster{background:var(--ok-soft);border:1px solid var(--ok);border-radius:8px;padding:6px 9px}
+.muster{background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:6px 9px}
 .gesperrt{color:var(--muted)}
 .klein{font-size:.88rem;color:var(--ink-soft)}
 .noprint{}

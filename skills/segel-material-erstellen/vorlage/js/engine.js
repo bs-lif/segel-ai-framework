@@ -44,7 +44,19 @@
   function mischen(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function lz(id) { for (var i = 0; i < LZ.length; i++) if (LZ[i].id === id) return LZ[i]; return { id: id, text: id, kurz: id }; }
   function msg(text, art) { return el('div', { class: 'msg ' + (art || ''), html: text, role: art === 'bad' ? 'alert' : 'status' }); }
-  function zahlLesen(s) { s = String(s || '').trim().replace(/\s/g, '').replace(',', '.'); return s === '' || isNaN(+s) ? null : +s; }
+  function zahlLesen(s) {  // deutsch: 1.500 und 1.500,5 mit Tausenderpunkt, 1,5 und 1.5 als Dezimalzahl
+    s = String(s || '').trim().replace(/\s/g, '');
+    if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^[-+]?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    return s === '' || isNaN(+s) ? null : +s;
+  }
+  function kennzeichnen(feld, ok) {  // richtig/falsch nie nur über Farbe: Zeichen ✓/✗ hinter dem Feld
+    var z = feld.nextElementSibling;
+    if (!z || !z.classList.contains('kennz')) { z = document.createElement('span'); z.setAttribute('aria-hidden', 'true'); feld.parentNode.insertBefore(z, feld.nextSibling); }
+    z.className = 'kennz' + (ok === null ? '' : ok ? ' ok' : ' bad'); z.textContent = ok === null ? '' : ok ? '✓' : '✗';
+    feld.style.borderColor = ok === null ? '' : ok ? 'var(--ok)' : 'var(--bad)';
+    if (ok === null) feld.removeAttribute('aria-invalid'); else feld.setAttribute('aria-invalid', String(!ok));
+  }
   function norm(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
   var BUCHST = 'abcdefghijklmnopqrstuvwxyz';
 
@@ -131,7 +143,14 @@
     if (!(P.glossar || []).length) hinweise.push('Kein Glossar mit Fachbegriffen.');
     if (/<(audio|video)\b/i.test(JSON.stringify(P, function (k, v) { return typeof v === 'function' ? String(v) : v; }))) hinweise.push('Paket enthält Ton oder Video: Untertitel bzw. Transkript sicherstellen.');
     if (!P.merkblatt || !P.merkblatt.length) hinweise.push('Kein Merkblatt (P13, Soll).');
-    else LZ.forEach(function (z) { if (!P.merkblatt.some(function (m) { return m.lz === z.id; })) hinweise.push('Merkblatt ohne Abschnitt zu ' + z.id + '.'); });
+    else {
+      LZ.forEach(function (z) { if (!P.merkblatt.some(function (m) { return m.lz === z.id; })) hinweise.push('Merkblatt ohne Abschnitt zu ' + z.id + '.'); });
+      P.merkblatt.forEach(function (a) { (a.zeilen || []).forEach(function (zl, i) {
+        var n = (String(zl.text || '').match(/___/g) || []).length;
+        if (n !== 1) fehler.push('Merkblatt ' + a.lz + ', Zeile ' + (i + 1) + ': genau eine Lücke „___“ je Zeile (jetzt ' + n + '), sonst passen Lücken und Eingabefelder nicht zusammen.');
+        if (String(zl.loesung || '').replace(/<[^>]+>/g, '').trim().split(/\s+/).length > 4) hinweise.push('Merkblatt ' + a.lz + ', Zeile ' + (i + 1) + ': Lösung möglichst ein Begriff (höchstens vier Wörter).');
+      }); });
+    }
     (P.selbsttest || []).forEach(function (q) { if (!FR[q]) fehler.push('Selbsttest-Frage ' + q + ' gibt es nicht.'); });
     if (P.tafel) {  // optionales Tafelbild für den Input (Leitfaden C2)
       var sz = P.tafel.szenen || [];
@@ -235,17 +254,17 @@
       var grid = el('div', { class: 'zuordnen' });
       var sels = f.paare.map(function (p, i) {
         var s = el('select', { 'aria-label': 'Zuordnung für ' + p.links.replace(/<[^>]+>/g, '') }, [el('option', { value: '', text: '– wählen –' })].concat(rechts.map(function (r) { return el('option', { value: r, html: r }); })));
-        grid.appendChild(el('div', { html: p.links })); grid.appendChild(s);
+        grid.appendChild(el('div', { html: p.links })); grid.appendChild(el('div', { class: 'zfeld' }, [s]));
         return s;
       });
       box.appendChild(grid);
       return {
         beantwortet: function () { return sels.every(function (s) { return s.value; }); },
         bewerten: function () { var ok = 0; sels.forEach(function (s, i) { if (s.value === f.paare[i].rechts) ok++; }); return { score: Math.round(ok / sels.length * 100) / 100, antwort: sels.map(function (s, i) { return (i + 1) + '.' + (rechts.indexOf(s.value) + 1); }).join(','), typ: 'matching' }; },
-        markieren: function () { sels.forEach(function (s, i) { s.style.borderColor = s.value === f.paare[i].rechts ? 'var(--ok)' : 'var(--bad)'; }); },
-        feedback: function (r) { return r.score >= 1 ? (f.feedbackRichtig || '') : (f.feedbackFalsch || 'Rot markierte Zuordnungen stimmen noch nicht.'); },
+        markieren: function () { sels.forEach(function (s, i) { kennzeichnen(s, s.value === f.paare[i].rechts); }); },
+        feedback: function (r) { return r.score >= 1 ? (f.feedbackRichtig || '') : (f.feedbackFalsch || 'Die mit ✗ markierten Zuordnungen stimmen noch nicht.'); },
         sperren: function (b) { sels.forEach(function (s) { s.disabled = b; }); },
-        zuruecksetzen: function () { sels.forEach(function (s) { s.value = ''; s.style.borderColor = ''; }); },
+        zuruecksetzen: function () { sels.forEach(function (s) { s.value = ''; kennzeichnen(s, null); }); },
         loesung: function () { sels.forEach(function (s, i) { s.value = f.paare[i].rechts; }); }
       };
     }
@@ -259,14 +278,14 @@
       return {
         beantwortet: function () { return inp.value.trim() !== ''; },
         bewerten: function () { return { score: richtig() ? 1 : 0, antwort: inp.value.trim().slice(0, 200), typ: f.typ === 'zahl' ? 'numeric' : 'fill-in' }; },
-        markieren: function () { inp.style.borderColor = richtig() ? 'var(--ok)' : 'var(--bad)'; },
+        markieren: function () { kennzeichnen(inp, richtig()); },
         feedback: function (r) {
           if (r.score >= 1) return '';
           var t = (f.typisch || []).filter(function (x) { return f.typ === 'zahl' ? zahlLesen(inp.value) === x.wert : norm(inp.value) === norm(x.antwort); })[0];
           return t ? t.feedback : (f.feedbackFalsch || '');
         },
         sperren: function (b) { inp.disabled = b; },
-        zuruecksetzen: function () { inp.value = ''; inp.style.borderColor = ''; },
+        zuruecksetzen: function () { inp.value = ''; kennzeichnen(inp, null); },
         loesung: function () { inp.value = f.typ === 'zahl' ? String(f.zahl.wert).replace('.', ',') : f.akzeptiert[0]; }
       };
     }

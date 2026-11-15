@@ -9,7 +9,7 @@ Das segel-ai-framework ist ein Agent-Skills-Framework, mit dem Lehrkräfte an Be
 
 Prinzipien, Paketvorlage und Werkzeuge stammen inhaltlich bzw. als feste Kopie aus dem [Lernpaket-Kompass](https://github.com/dennismarcbusch/lernpaket-kompass) von Dennis Busch (Stand v1.2), mit dem auch die Lernpakete von [PING](https://github.com/dennismarcbusch/PING) entstehen.
 
-Der automatische Durchlauftest (`pruefe_paket.py`) braucht für den Browser-Teil Playwright: `pip install playwright` und `playwright install chromium`.
+Der automatische Durchlauftest (`pruefe_paket.py`) braucht für den Browser-Teil Playwright: `pip install playwright` und `playwright install chromium`. Liegt Chromium an anderer Stelle (z. B. vorinstalliert in Cloud-Umgebungen), gibt die Umgebungsvariable `PW_CHROMIUM` den Pfad zur ausführbaren Datei an.
 
 ## Einbinden in die eigene KI-Arbeitsumgebung
 

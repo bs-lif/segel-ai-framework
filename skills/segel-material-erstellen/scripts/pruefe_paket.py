@@ -158,7 +158,7 @@ def browser(root, href, bilder):
     fehler = []
     with sync_playwright() as pw:
         try:
-            b = pw.chromium.launch()
+            b = pw.chromium.launch(executable_path=os.environ.get('PW_CHROMIUM') or None)
         except Exception as e:
             punkt(False, 'Test', f'Browser-Prüfung übersprungen: Chromium startet nicht ({str(e).splitlines()[0]}).', gelb=True)
             return
@@ -166,7 +166,7 @@ def browser(root, href, bilder):
         ctx.add_init_script(MOCK)
         pg = ctx.new_page()
         pg.on('pageerror', lambda e: fehler.append(str(e)))
-        pg.on('console', lambda m: fehler.append(m.text) if m.type == 'error' else None)
+        pg.on('console', lambda m: fehler.append(m.text + (' (' + m.location.get('url', '') + ')' if m.location.get('url') else '')) if m.type == 'error' else None)  # URL anhängen, damit der favicon-Filter greift
         pg.goto(url)
         pg.wait_for_timeout(600)
         calls = pg.evaluate('window.__scorm.calls.map(c => c[0])')
@@ -311,7 +311,7 @@ def _tafel(ctx, url, bilder):
     pg.set_viewport_size({'width': 1600, 'height': 900})  # Beamer
     fehler = []
     pg.on('pageerror', lambda e: fehler.append(str(e)))
-    pg.on('console', lambda m: fehler.append(m.text) if m.type == 'error' else None)
+    pg.on('console', lambda m: fehler.append(m.text + (' (' + m.location.get('url', '') + ')' if m.location.get('url') else '')) if m.type == 'error' else None)  # URL anhängen, damit der favicon-Filter greift
     pg.goto(url)
     pg.wait_for_timeout(500)
     if not pg.evaluate('!!(window.PAKET && PAKET.tafel)'):

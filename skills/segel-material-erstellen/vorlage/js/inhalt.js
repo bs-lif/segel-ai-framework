@@ -245,16 +245,16 @@ window.PAKET = {
 
   merkblatt: [
     { lz: 'LZ1', zeilen: [
-      { text: 'Die Stellenwerte eines Bytes von rechts nach links: 1, 2, 4, ___, ___, ___, ___, 128.', loesung: '8, 16, 32, 64' },
+      { text: 'Von rechts nach links verdoppelt sich der Stellenwert jeder Stelle; die höchste Stelle eines Bytes hat den Stellenwert ___.', loesung: '128' },
       { text: 'Um eine Binärzahl umzurechnen, ___ ich die Stellenwerte aller Stellen mit einer 1.', loesung: 'addiere' }
     ], fehler: 'Links mit dem Stellenwert 1 anfangen. Die kleinste Stelle steht immer rechts.', beispiel: '10110010 = 128 + 32 + 16 + 2 = 178' },
     { lz: 'LZ2', zeilen: [
       { text: 'Ich ziehe immer den ___ Stellenwert ab, der noch in die Zahl passt.', loesung: 'größten' },
-      { text: 'Passt ein Stellenwert nicht, schreibe ich an diese Stelle eine ___.', loesung: '0 (die Stelle bleibt stehen)' }
+      { text: 'Passt ein Stellenwert nicht, schreibe ich an diese Stelle eine ___.', loesung: '0' }
     ], fehler: 'Nullen weglassen – ein Byte hat immer acht Stellen.', beispiel: '200 = 128 + 64 + 8 → 11001000', schema: 'Größten passenden Stellenwert abziehen → 1 schreiben → mit dem Rest weiter → nicht passende Stellen 0.' },
     { lz: 'LZ3', zeilen: [
-      { text: 'Mit n Bit lassen sich ___ verschiedene Werte darstellen.', loesung: '2ⁿ (2 hoch n)' },
-      { text: 'Der größte Wert ist dann ___.', loesung: '2ⁿ − 1, bei 8 Bit also 255' }
+      { text: 'Mit n Bit lassen sich ___ verschiedene Werte darstellen.', loesung: '2ⁿ' },
+      { text: 'Der größte Wert ist dann ___.', loesung: '2ⁿ − 1' }
     ], fehler: '255 statt 256 Werte – die 0 zählt mit.', beispiel: '4 Bit: 2⁴ = 16 Werte, von 0 bis 15' }
   ],
   selbsttest: ['F16', 'F17', 'F12', 'F5', 'F18'],

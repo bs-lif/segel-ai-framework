@@ -23,7 +23,7 @@ html.tafel-offen,html.tafel-offen body{overflow:hidden}
 .tafel-werkzeuge{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:center}
 .tafel-allg{display:flex;gap:8px}
 .tafel-werkzeuge button,.tafel-allg button{min-height:48px;font-size:1.05rem;padding:6px 14px}
-.tafel button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.tafel-werkzeuge button[aria-pressed="true"],.tafel-allg button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .tafel-nav{min-width:64px;min-height:56px;font-size:2rem;line-height:1;font-weight:700;padding:0 14px}
 .tafel-weiter{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .tafel-weiter:hover{filter:brightness(1.07)}

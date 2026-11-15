@@ -144,7 +144,10 @@
         }
         b.addEventListener('click', klick);
         if (typ === 'modus') (gruppen[w.gruppe || 'modus'] = gruppen[w.gruppe || 'modus'] || []).push(h);
-        if (w.taste) Z.tasten[w.taste.toLowerCase()] = klick;
+        if (w.taste) {
+          if (/^[1-9epwf?]$/i.test(w.taste)) console.error('Tafelbild: Werkzeug-Taste „' + w.taste + '“ ist fest belegt (1–9 Szenen, E, P, W, F, ?). Andere Taste wählen.');
+          else Z.tasten[w.taste.toLowerCase()] = klick;
+        }
         D.werkzeuge.appendChild(b);
         return h;
       }

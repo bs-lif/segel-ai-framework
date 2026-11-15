@@ -24,6 +24,8 @@ Die Grundsätze in Kurzform: **G1** Frustration vermeiden (weder Über- noch Unt
 
 ## Phase 1: Klären und Zielen
 
+Agil, nicht als Wasserfall: Die Schritte dieser Phase sind keine strenge Abfolge. Bring in jeder Runde einen handfesten Vorschlag mit (z. B. Gliederung mit Zeiten, Handlungssituation), den die Lehrkraft zerpflücken kann, und biete früh einen spielbaren Prototyp an. Steckbrief, Stoffsammlung und Lernziele wachsen begleitend mit (Rückmeldung aus dem Einsatz, 2026-11-08).
+
 1. **Bringt die Lehrkraft vorhandenes Material mit** (abgelegt in `eingang/`), mach zuerst eine Bestandsaufnahme gegen Standards und Katalog (`references/muster-katalog.md`), gib eine Einschätzung in wenigen Punkten und frage dann gezielt nach.
 2. **Steckbrief** (in `STATUS.md`) – was du ableiten kannst, fragst du nicht. Fragen mit absehbaren Antworten (Klasse, Dauer, Geräte, Ja/Nein, Wahl zwischen deinen Vorschlägen) stellst du zum Anklicken, sofern deine Umgebung ein Werkzeug für Rückfragen mit Antwortknöpfen hat (zwei bis vier Optionen, dein Vorschlag zuerst, eigene Antwort bleibt möglich), und bündelst mehrere davon in einem Aufruf. Einzeln und im Gespräch fragst du, wo die Lehrkraft Inhalte liefert, wo eine Antwort die nächste Frage verändert oder wo Fehlannahmen und falsches Abzweigen drohen (z. B. Lernproblem, typische Fehler, Handlungssituation) – kurze Zyklen, Rückmeldung vor dem nächsten Schritt:
    - **Lernproblem:** Was können die Lernenden bisher nicht sicher, woran merkt man das? Ein Material löst ein Lernproblem.
