@@ -172,13 +172,14 @@
       fokus();
     });
 
-    // Editor nano (Texte vor dem Einsatz an der Referenzinstallation prüfen, z. B. Versionszeile)
+    // Editor nano: Meldungen geprüft an nano 7.2 (Ubuntu 24.04, 80 Spalten); Fußzeile und Version der Zielversion über
+    // opt.nanoFuss und opt.nanoVersion aus der Referenzinstallation übernehmen
     function nano(name, text, beiSpeichern) {
       var ov = el('div', 'nano');
       var kopf = el('div', 'nano-kopf', '  GNU nano ' + (opt.nanoVersion || '') + '    ' + name);
       var ta = el('textarea', 'nano-text'); ta.value = text || ''; ta.spellcheck = false; ta.setAttribute('aria-label', 'Editor nano: ' + name);
       var status = el('div', 'nano-status');
-      var fuss = el('div', 'nano-fuss', '^G Help        ^O Write Out   ^F Where Is    ^K Cut         ^T Execute\n^X Exit        ^R Read File   ^\\ Replace     ^U Paste       ^J Justify');
+      var fuss = el('div', 'nano-fuss', opt.nanoFuss || '^G Help      ^O Write Out  ^W Where Is   ^K Cut        ^T Execute    ^C Location\n^X Exit      ^R Read File  ^\\ Replace    ^U Paste      ^J Justify    ^/ Go To Line');
       [kopf, ta, status, fuss].forEach(function (x) { ov.appendChild(x); });
       wurzel.appendChild(ov); zeile.hidden = true; aus.hidden = true;
       var geaendert = false, frage = null;
