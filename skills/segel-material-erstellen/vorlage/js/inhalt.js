@@ -120,7 +120,21 @@ window.PAKET = {
           { tun: 'Die Stellenwerte aller Einsen herausschreiben: 128, 32, 16, 2.', warum: 'Eine 0 bedeutet „Stelle nicht benutzt“.' },
           { tun: 'Addieren: 128 + 32 + 16 + 2 = <b>178</b>.', warum: 'Der Wert der Zahl ist die Summe der benutzten Stellenwerte.' }
         ],
-        selbsterklaerung: { schritt: 2, frage: 'Warum schreibst du nur die Stellenwerte der Einsen heraus und nicht alle acht?' }
+        selbsterklaerung: { schritt: 2, frage: 'Warum schreibst du nur die Stellenwerte der Einsen heraus und nicht alle acht?' },
+        // optional: dieselbe Darstellung wie im eigenen Versuch, zeige(k) zeigt den Stand nach Schritt k (Fokus auf das, was sich ändert)
+        interaktion: function (box) {
+          var b = bitSchalter(box, { beschriftung: 'Beispiel 10110010 (nur ansehen)' });
+          b.setze(178);
+          var knoepfe = box.querySelectorAll('.bitschalter button');
+          knoepfe.forEach(function (k) { k.disabled = true; });
+          return { zeige: function (k) {
+            knoepfe.forEach(function (kn) {
+              var eins = kn.querySelector('b').textContent === '1';
+              kn.style.outline = (k === 1 || (k === 2 && eins)) ? '3px solid var(--warn)' : '';
+              kn.querySelector('span').style.fontWeight = k === 1 ? '700' : '';
+            });
+          } };
+        }
       },
       interaktion: function (box, api) {
         box.appendChild(Object.assign(document.createElement('p'), { innerHTML: 'Probiere es aus: Schalte die Bits so, dass die Router-Anzeige <code>11000000</code> entsteht. Welcher Dezimalwert erscheint?' }));
@@ -171,7 +185,7 @@ window.PAKET = {
       },
       mitdenken: { auftrag: 'Zeichne auf Papier eine Tabelle für 1 bis 4 Bit mit der Anzahl der Werte. Erkläre deinem Sitznachbarn mit der Tabelle, warum sich die Anzahl mit jedem Bit verdoppelt.', muster: '1 Bit: 2 · 2 Bit: 4 · 3 Bit: 8 · 4 Bit: 16. Das neue Bit kann bei jedem bisherigen Muster 0 oder 1 sein – aus jedem Muster werden zwei.' },
       beruf: 'In einem Netz mit 8 Bit für Geräte gibt es 256 Bitmuster. Zwei davon sind reserviert, deshalb bleiben 254 Adressen für Geräte.',
-      check: ['F14', 'F11', 'F13']
+      check: ['F14', 'F11', 'F13', 'F1']  // F1: Wiederholung aus S1 (P10)
     }
   ],
 

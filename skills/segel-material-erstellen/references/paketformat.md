@@ -30,10 +30,10 @@ Alle Inhalte eines Pakets stehen in `js/inhalt.js` als ein Objekt `window.PAKET`
 
 ## Fragetypen
 
-- **`mc` – Multiple Choice / Bildfrage:** `optionen: [{text, richtig, feedback}]`. Sind mehrere Optionen richtig, wird automatisch Mehrfachauswahl („Kreuze alle richtigen an“) mit Teilpunkten. Jede Falschantwort bekommt ein `feedback`, das die zugrunde liegende Fehlvorstellung anspricht. Optionen werden gemischt (`mischen: false` schaltet das ab, z. B. bei „1 Bit, 2 Bit, 4 Bit“).
+- **`mc` – Multiple Choice / Bildfrage:** `optionen: [{text, richtig, feedback}]`. Sind mehrere Optionen richtig, wird automatisch Mehrfachauswahl („Kreuze alle richtigen an“) mit Teilpunkten. Jede Falschantwort bekommt ein `feedback`, das die zugrunde liegende Fehlvorstellung anspricht. Optionen werden gemischt (`mischen: false` schaltet das ab, z. B. bei „1 Bit, 2 Bit, 4 Bit“). Alle Optionen etwa gleich lang und gleich begründet; die Inhaltsprüfung meldet eine richtige Option, die mehr als 25 % länger ist als der Schnitt der falschen (G3, A11).
 - **`zuordnen`:** `paare: [{links, rechts}]` (mindestens zwei, sinnvoll 3–5), optional `feedbackFalsch`. Rechte Seite wird gemischt angeboten.
 - **`zahl`:** `zahl: {wert, toleranz, einheit}`; Komma und Punkt werden akzeptiert. `typisch: [{wert, feedback}]` für typische Fehlergebnisse.
-- **`text`:** `akzeptiert: ['…']` mit allen richtigen Schreibweisen (Groß-/Kleinschreibung und doppelte Leerzeichen werden ignoriert). `typisch: [{antwort, feedback}]`.
+- **`text`:** `akzeptiert: ['…']` mit allen richtigen Schreibweisen (Groß-/Kleinschreibung und doppelte Leerzeichen werden ignoriert). `typisch: [{antwort, feedback}]`. Liegt eine Eingabe nur knapp neben einer akzeptierten Antwort (Editierabstand 1 bis 4 Zeichen, 2 bis 8, sonst 3), meldet die Engine „Fast – vielleicht ein Tippfehler?“ statt eines inhaltlichen Hinweises; für eigene Interaktionen stehen `LERNPAKET.abstand(a, b)` und `LERNPAKET.tippfehler(eingabe, akzeptiert)` bereit.
 - **`hotspot`:** `svg: '<svg viewBox="0 0 B H">…</svg>'` und `bereiche: [{x, y, w, h, label, richtig, feedback}]` (Rechteck) oder `{cx, cy, r, …}` (Kreis). Genau ein Bereich ist richtig; `label` wird vorgelesen (Barrierefreiheit).
 
 ## Paket
@@ -59,6 +59,7 @@ Alle Inhalte eines Pakets stehen in `js/inhalt.js` als ein Objekt `window.PAKET`
 
 ## Zum Mitdenken anregen (generatives Lernen)
 
+- **Gelöstes Beispiel schrittweise:** Die Engine zeigt die `schritte` einzeln mit „Nächster Schritt ▶“, „◀ Zurück“ und „↺ Von vorn“; der aktuelle Schritt ist gerahmt. Optional `beispiel.interaktion: function (box) { …; return { zeige: function (schritt) { … } } }`: zeichnet dieselbe Darstellung wie im eigenen Versuch, `zeige(k)` stellt den Stand nach Schritt k dar (0 = Ausgangslage) und hebt hervor, was sich geändert hat. Regeln: `gestaltung.md`, „Gelöstes Beispiel“.
 - **`beispiel.selbsterklaerung: {schritt, frage}`** – an einem entscheidenden Schritt des Lösungsbeispiels (Nummer ab 1) wird dessen `warum` zunächst verborgen. Die Lernenden lesen die Frage („Warum rechnest du mit 72 weiter?“), überlegen und schreiben, dann klappen sie die Begründung auf. Jedes Lösungsbeispiel sollte eine solche Frage haben.
 - **`mitdenken: {auftrag, muster}`** – kurzer Auftrag nach einer Station oder Übung: skizzieren, in eigenen Worten zusammenfassen, jemand anderem erklären. Die Musterlösung lässt sich zum Vergleich aufklappen. Einträge werden nicht gespeichert.
 
@@ -77,10 +78,20 @@ interaktion: function (box, api) {
   // api.meldung('Text', art)  → Rückmeldung; art 'ok' | 'bad' | 'warn' | ''
   return {
     loesen: function () { /* setzt die Musterlösung ein – Pflicht, für den automatischen Test */ },
-    auswerten: function () { /* nur Nachweis Teil A: [{lz: 'LZ1', text: 'Prüfpunkt', ok: true}] */ }
+    auswerten: function () { /* nur Nachweis Teil A: [{lz: 'LZ1', text: 'Prüfpunkt', ok: true}] */ },
+    zuruecksetzen: function () { /* optional: Ausgangszustand; die Engine zeigt dann „↺ Seite zurücksetzen“ (G5) */ }
   };
 }
 ```
+
+Stellt eine Interaktion `zuruecksetzen()` bereit, zeigt die Engine darunter „↺ Seite zurücksetzen“ mit einer Rückfrage, die bis zur nächsten Aktion gilt (A15, A16). Der Durchlauftest setzt die Musterlösung ein, setzt zurück und prüft, ob der Ausgangszustand wieder da ist. Pflicht überall, wo man sich festfahren kann (Konsole, Editor, Konfiguration).
+
+Weitere Felder je Station bzw. Übung:
+
+- **`befehle: [{syntax, text}]`** – Befehlskasten „Befehle dieser Seite“ (M11), von der Engine an fester Stelle vor Beispiel und Aufgabe gezeigt: Syntax mit Platzhaltern (`docker run <image>`), kein fertiger Aufgabenbefehl.
+- **`erwartet: ['docker run', '-p']`** – was die Aufgaben dieser Seite verlangen (Befehle, Optionen, Begriffe). Die Inhaltsprüfung meldet jeden Eintrag, der weder im Befehlskasten, Inhalt oder Beispiel dieser oder einer früheren Seite noch im Glossar vorkommt (A12).
+
+Konsolen-Simulationen nutzen den Baustein `bausteine/konsole.js` (Beschreibung im Dateikopf), eingesetzt mit `scripts/paket.py bausteine`.
 
 Regeln: Antippen statt nur Ziehen (Tablet), per Tastatur bedienbar (`<button>`), Beschriftungen direkt im Bild, Farben über CSS-Variablen (`var(--ok)` usw.), keine externen Dateien, keine `alert/confirm/prompt`. Im Nachweis Teil A gibt es keine Rückmeldung während der Bearbeitung; Fehler wirken sich, wo möglich, realistisch aus.
 
@@ -117,7 +128,7 @@ tafel: {
 Regeln:
 
 - **Kein erklärender Text auf der Bühne.** Erlaubt: Beschriftungen im Bild, Zahlen, Symbole. Die Lehrkraft erklärt mündlich; die Erklärung steht in `erklaerung`.
-- **Höchstens etwa sechs Szenen** für 20 Minuten, je Szene eine Kernaussage. Die **letzte Szene sichert** (z. B. Vergleich mit aufdeckbaren Kennzahlen).
+- **Dauer aus den Szenen**, höchstens etwa 20 Minuten; je Szene eine Kernaussage. Optional `szenen[].minuten`: Die Prüfung meldet eine Summe über 20 Minuten; ohne Minutenangaben erst ab mehr als zehn Szenen einen Hinweis. Die **letzte Szene sichert** (z. B. Vergleich mit aufdeckbaren Kennzahlen).
 - Jede Szene trägt das Muster **Vorhersagen → Klicken → Deuten**: Werkzeuge so anlegen, dass die Lehrkraft erst fragen und dann auslösen oder aufdecken kann (Schalter „Anzahl zeigen“, „Dezimal“ usw.).
 - Groß zeichnen: Die Bühne ist so breit wie der Beamer; Schrift und Linien in der Szene größer als in der Station.
 - Werkzeuge mit sprechendem Kurztext und Tastenkürzel; Kürzel `e`, `p`, `w`, `f`, Ziffern und Pfeiltasten sind vom Tafelbild belegt.
@@ -126,7 +137,7 @@ Regeln:
 
 ## Mengen (Richtwerte aus dem Leitfaden)
 
-- Kurz-Check: 3–5 Fragen je Station, mindestens eine je Lernziel der Station; ab Station 3 eine Frage zu früheren Stationen (P10).
+- Kurz-Check: 3–5 Fragen je Station, mindestens eine je Lernziel der Station; ab Station 3 eine Frage zu früheren Stationen (P10). Als Wiederholung gilt eine Frage zum Lernziel oder aus dem Kurz-Check einer früheren Station oder eine Frage mit `wiederholung: true`; die Inhaltsprüfung meldet Stationen ohne.
 - Nachweis Teil B: `proLZ` = 2 Fragen je Lernziel pro Versuch; im Pool mindestens 4 je Lernziel, damit Wiederholungen nicht dieselben Fragen ziehen.
 - Teil A: Prüfpunkte so verteilen, dass jedes Lernziel zusammen mit Teil B mindestens zwei Prüfungen hat.
 - Selbsttest: 5 Fragen, aus allen Lernzielen gemischt.

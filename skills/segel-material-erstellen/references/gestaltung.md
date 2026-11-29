@@ -71,13 +71,22 @@ Tipps werden aktiv angefordert, zählen im Üben nicht gegen die Lernenden und v
 
 ## Input mit Tafelbild (optional)
 
-Ein freiwilliger Lehrer-Input von etwa 20 Minuten lohnt sich, wenn sich das Thema gut gemeinsam vorführen lässt (Simulation, Ablauf, Vergleich). Nicht jedes Material braucht ihn.
+Ein freiwilliger Lehrer-Input von höchstens etwa 20 Minuten lohnt sich, wenn sich das Thema gut gemeinsam vorführen lässt (Simulation, Ablauf, Vergleich). Nicht jedes Material braucht ihn.
 
 - **Einstieg, nicht Ersatz:** Wer nicht teilnimmt, verpasst nichts; das Material bleibt allein vollständig. Das Tafelbild zeigt nichts, was im Material fehlt, jede Szene verweist auf ihre Station, mindestens eine Frage bleibt bewusst offen.
 - **Ohne erklärenden Text:** groß, Schritt für Schritt, nur Beschriftungen, Zahlen, Symbole; die Lehrkraft erklärt mündlich. Für Lernende, die es selbst öffnen, sind kurze Erklärungen zuschaltbar.
-- **Je Szene** Vorhersagen → Klicken → Deuten; höchstens etwa sechs Szenen, die letzte sichert das Ergebnis.
+- **Je Szene** Vorhersagen → Klicken → Deuten; eine Kernaussage je Szene, die letzte sichert das Ergebnis.
+- **Dauer aus den Szenen ableiten**, nicht auf 20 Minuten strecken: Trägt der Inhalt nur 8 Minuten, dauert der Input 8 Minuten. 20 Minuten sind die Obergrenze, nicht das Ziel. Maßgeblich ist die Dauer, nicht die Zahl der Szenen: Kurze Szenen (z. B. ein Schaubild vor einem Ablauf, etwa eine Minute) sind ausdrücklich erlaubt; Minuten je Szene im Ablaufplan und in `szenen[].minuten`.
 - Das Tafelbild speichert nichts und verändert weder Fortschritt noch Ergebnis.
 - Dazu gehört ein **Ablaufplan** für die Lehrkraft (`templates/INPUT-ABLAUF.md`): je Szene Zeit, Klicks, Impulsfrage, erwartete Fehlvorstellung, Merksatz; alle Zahlen darin mit Code gegen das Material nachrechnen.
+
+## Gelöstes Beispiel (P3, M12)
+
+Gelöste Beispiele sind azubifreundlich und lehrreich, nicht ein trockener Textblock. Die Muss-Bestandteile bleiben (vollständig gelöst, Warum je Schritt, Frage zum Selbsterklären an einem entscheidenden Schritt, überspringbar, vor dem eigenen Versuch). Die Form:
+
+- **Schrittweise:** Die Lernenden schalten jeden Schritt selbst weiter („Nächster Schritt ▶“); der neue Schritt ist gerahmt (Engine).
+- **Interaktiv:** wo möglich dieselbe Darstellung bzw. dasselbe Werkzeug wie im anschließenden eigenen Versuch (`beispiel.interaktion`), damit beides sichtbar zusammengehört.
+- **Mit Fokuslenkung:** Das Warum erscheint genau dort und dann, wo sich die Anzeige ändert; die geänderte Stelle in der Darstellung wird hervorgehoben. Beim Selbsterklär-Schritt zuerst die Frage, die Begründung ist aufklappbar.
 
 ## Simulationen (Konsole, Web-Anwendung)
 
@@ -87,7 +96,10 @@ Ein freiwilliger Lehrer-Input von etwa 20 Minuten lohnt sich, wenn sich das Them
 - **Konfigurationsdateien:** Editor nachbilden (z. B. nano mit originalen Tastenkürzeln und Rückfragen) und die Datei wirklich parsen statt Zeichenketten zu vergleichen.
 - **Zurücksetzen:** Knopf „Seite zurücksetzen“ überall, wo man sich festfahren kann (G5); Rückfragen gelten bis zur nächsten Aktion.
 - **Befehlskasten** „Befehle dieser Seite“ an fester Stelle vor der ersten Aufgabe: Syntax mit Platzhaltern, kein fertiger Aufgabenbefehl (M11).
-- **Konsole:** Zeilen umbrechen statt quer scrollen (`white-space: pre-wrap`), Autofokus auf Konsole bzw. Antwortfeld.
+- **Konsole:** Zeilen umbrechen statt quer scrollen (`white-space: pre-wrap`), Autofokus auf Konsole bzw. Antwortfeld. Ein Klick irgendwo in den Konsolenkasten setzt den Cursor ans Ende der Eingabezeile, wie bei einer echten Konsole; Markieren zum Kopieren bleibt möglich.
+- **Tab-Ergänzung wie in der Bash:** Am Zeilenanfang ergänzt Tab die Befehle, die in der Simulation vorkommen; danach nur, was der Befehl an dieser Stelle erwartet (Dateinamen bzw. Server- oder Gruppennamen). Ergänzt wird das Wort links vom Cursor, der Rest der Zeile bleibt stehen, der Cursor steht danach hinter der Ergänzung. Eindeutig: ganz ergänzen, dahinter ein Leerzeichen (bei Verzeichnissen `/`). Mehrdeutig: Der erste Tab ergänzt bis zum gemeinsamen Anfang aller Möglichkeiten; gibt es nichts mehr zu ergänzen, zeigt der zweite Tab alle Möglichkeiten unter der Zeile, danach erscheinen Prompt und Eingabe unverändert wieder. Keine Möglichkeit: Es passiert nichts.
+- **Hinweise gehören nicht in die Konsole:** Die Konsole zeigt nur, was das echte Werkzeug ausgibt. Hinweise (z. B. „Pipes sind nicht nachgebildet“) stehen darunter bzw. in der Aufgabenliste.
+- **Baustein:** `bausteine/konsole.js` setzt Tab-Ergänzung, Klick, Verkettung, `--help`, Verlauf, Strg+C, Zurücksetzen und den Editor nano um; einsetzen mit `scripts/paket.py bausteine <paketordner>`. Befehle, Ausgaben und Hilfetexte liefert das Paket aus der Referenzinstallation.
 - **Rückmeldung am Zustand** (G4): Hinweise richten sich nach dem tatsächlichen Zustand der Simulation, typische Fehleingaben werden mit verständlichem Hinweis abgefangen.
 - Simulationshinweis: Es ist erkennbar, dass nichts auf dem eigenen Rechner ausgeführt wird.
 

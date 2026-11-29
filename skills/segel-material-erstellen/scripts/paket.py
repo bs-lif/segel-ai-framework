@@ -9,6 +9,12 @@
       Aktualisiert die Dateiliste im Manifest, gleicht Titel, Version und masteryscore mit
       js/inhalt.js ab und packt das ZIP so, dass imsmanifest.xml im Wurzelverzeichnis liegt.
       Standardname: <name>_scorm12.zip neben dem Paketordner.
+
+  python3 paket.py bausteine <paketordner> [<paketordner> ...] [--quelle <ordner>]
+      Setzt gemeinsame Kurs-Dateien in ein oder mehrere Pakete ein: *.js nach js/, *.css nach css/,
+      und trägt sie in index.html vor js/inhalt.js ein. Standardquelle sind die Bausteine des Frameworks
+      (bausteine/, z. B. Konsole); mit --quelle ein eigener Kursordner (eine Quelle für alle Pakete eines Kurses).
+      Nach jeder Änderung an der Quelle erneut aufrufen, dann zip.
 """
 import argparse, os, re, shutil, sys, zipfile
 from xml.sax.saxutils import escape
@@ -85,13 +91,39 @@ def zippen(a):
     print(f'ZIP gebaut: {aus} ({os.path.getsize(aus) // 1024} KB, {len(dateien) + 1} Dateien).')
 
 
+def bausteine(a):
+    quelle = a.quelle or os.path.join(HIER, '..', 'bausteine')
+    dateien = sorted(f for f in os.listdir(quelle) if f.endswith(('.js', '.css')))
+    if not dateien:
+        sys.exit(f'Keine .js- oder .css-Dateien in {quelle}.')
+    for root in a.ordner:
+        idx = os.path.join(root, 'index.html')
+        if not os.path.isfile(idx):
+            sys.exit(f'{idx} fehlt – ist {root} ein Paket aus der Vorlage?')
+        html = open(idx, encoding='utf-8').read()
+        for f in dateien:
+            unter = 'js' if f.endswith('.js') else 'css'
+            os.makedirs(os.path.join(root, unter), exist_ok=True)
+            shutil.copyfile(os.path.join(quelle, f), os.path.join(root, unter, f))
+            pfad = f'{unter}/{f}'
+            if pfad in html:
+                continue
+            if unter == 'js':
+                html = html.replace('<script src="js/inhalt.js">', f'<script src="{pfad}"></script>\n<script src="js/inhalt.js">', 1)
+            else:
+                html = html.replace('</head>', f'<link rel="stylesheet" href="{pfad}">\n</head>', 1)
+        open(idx, 'w', encoding='utf-8').write(html)
+        print(f'{root}: {", ".join(dateien)} eingesetzt.')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     n = sub.add_parser('neu'); n.add_argument('ziel'); n.add_argument('--id', required=True); n.add_argument('--titel', required=True)
     z = sub.add_parser('zip'); z.add_argument('ordner'); z.add_argument('--aus')
+    b = sub.add_parser('bausteine'); b.add_argument('ordner', nargs='+'); b.add_argument('--quelle')
     a = ap.parse_args()
-    neu(a) if a.cmd == 'neu' else zippen(a)
+    {'neu': neu, 'zip': zippen, 'bausteine': bausteine}[a.cmd](a)
 
 
 if __name__ == '__main__':

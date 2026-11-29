@@ -1,0 +1,14 @@
+/* Baustein Konsole (SeGeL-Framework): Konsole bewusst dunkel in beiden Farbmodi, Zeilen brechen um statt quer zu scrollen */
+.konsole{position:relative;background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.4;border-radius:8px;padding:.6rem .7rem;max-height:26rem;min-height:9rem;overflow-y:auto;overflow-x:hidden;cursor:text}
+.konsole-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.konsole-zeile{display:flex;align-items:baseline}
+.konsole-prompt{white-space:pre-wrap;flex:none}
+.konsole-eingabe{flex:1;min-width:2ch;background:transparent;border:0;outline:0;color:inherit;font:inherit;padding:0;margin:0;caret-color:#facc15}
+.konsole-hinweis{font-size:.9rem;color:var(--warn-text);margin:.3rem 0}
+.konsole-hinweis:empty{display:none}
+.nano{display:flex;flex-direction:column;min-height:22rem}
+.nano-kopf,.nano-invers{background:#e2e8f0;color:#0f172a;white-space:pre}
+.nano-text{flex:1;background:transparent;color:inherit;border:0;outline:0;resize:none;font:inherit;padding:.2rem 0}
+.nano-status{min-height:1.4em;white-space:pre-wrap;text-align:center}
+.nano-frage{background:transparent;border:0;outline:0;color:inherit;font:inherit}
+.nano-fuss{white-space:pre;overflow:hidden;font-size:.85rem}

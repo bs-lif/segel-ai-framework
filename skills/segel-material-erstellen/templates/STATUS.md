@@ -43,4 +43,6 @@ Auch Abweichungen vom Standardvorgehen (Kompass-Format) und Verzicht auf Soll-St
 
 ## Rückmeldung ans Framework
 
+Neue Fehlertypen, Wünsche und Beschlüsse zum Framework (Datum, Beobachtung, Vorschlag). Dieser Abschnitt geht an die Person, die das Framework betreut.
+
 - 

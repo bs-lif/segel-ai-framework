@@ -211,17 +211,43 @@ def _vorlage(pg, bilder):
     if bilder:
         pg.screenshot(path=os.path.join(bilder, '0-start.png'), full_page=True)
     ansichten.append(('Start', _primaer(pg)))
-    loese = """(() => { LERNPAKET.aktuelleTeile().forEach(t => {
-        if (t.art === 'interaktion' && t.obj && t.obj.loesen) t.obj.loesen();
-        if (t.art === 'frage') { t.obj.loesungEinsetzen(); const b = t.obj.el.querySelector('button.pruefen'); if (b && !b.hidden) b.click(); }
-      }); })()"""
+    # Musterlösung einsetzen; vorher einmal „kaputtmachen und zurücksetzen“: loesen() → zuruecksetzen() muss den Ausgangszustand herstellen.
+    loese = """(() => { const b = []; LERNPAKET.aktuelleTeile().forEach(t => {
+        const o = t.obj;
+        if (t.art === 'interaktion' && o) {
+          if (o.zuruecksetzen && o.loesen && t.el) {
+            const vor = t.el.innerText; o.loesen(); o.zuruecksetzen();
+            if (t.el.innerText !== vor) b.push('Zurücksetzen stellt den Ausgangszustand nicht her');
+          }
+          if (o.loesen) o.loesen();
+        }
+        if (t.art === 'frage') { o.loesungEinsetzen(); const k = o.el.querySelector('button.pruefen'); if (k && !k.hidden) k.click(); }
+      });
+      const quer = [...document.querySelectorAll('main *')].filter(e => e.scrollWidth > e.clientWidth + 1 && ['auto', 'scroll'].includes(getComputedStyle(e).overflowX) && /pre/.test(getComputedStyle(e).whiteSpace)).length;
+      if (quer) b.push(quer + ' Element(e) mit Querscrollen (white-space: pre-wrap verwenden)');
+      return b; })()"""
+    reihen = {}
+    befunde = []
     for i, sid in enumerate(info['st']):
         pg.evaluate(f"LERNPAKET.zeige('entdecken', {i})")
         pg.wait_for_timeout(100)
         ansichten.append((f'Station {sid}', _primaer(pg)))
         if bilder and i == 0:
             pg.screenshot(path=os.path.join(bilder, '1-station.png'), full_page=True)
-        pg.evaluate(loese)
+        reihen[sid] = pg.evaluate("[...document.querySelectorAll('.frage')].map(f => [...f.querySelectorAll('label, select option')].map(x => x.textContent.trim()).join('|')).join('#')")
+        befunde += [f'{sid}: {b}' for b in pg.evaluate(loese)]
+    # Mischen (A10): Antworten und Zuordnungen müssen bei jedem Aufruf neu gemischt sein
+    gleich = []
+    for i, sid in enumerate(info['st']):
+        if '|' not in reihen[sid]:
+            continue
+        neu = set()
+        for _ in range(4):
+            pg.evaluate(f"LERNPAKET.zeige('entdecken', {i})")
+            neu.add(pg.evaluate("[...document.querySelectorAll('.frage')].map(f => [...f.querySelectorAll('label, select option')].map(x => x.textContent.trim()).join('|')).join('#')"))
+        if neu == {reihen[sid]}:
+            gleich.append(sid)
+    punkt(not gleich, 'Inhalt', 'Antworten im Kurz-Check werden bei jedem Aufruf neu gemischt.' if not gleich else 'Reihenfolge der Antworten bleibt bei 5 Aufrufen gleich: ' + ', '.join(gleich), gelb=True)
     z = pg.evaluate('LERNPAKET.zustand()')
     offen = [s for s in info['st'] if not z['st'].get(s)]
     punkt(not offen, 'Lösbarkeit', 'Alle Stationen sind mit der Musterlösung lösbar.' if not offen else 'Mit der Musterlösung nicht abschließbar: ' + ', '.join(offen))
@@ -231,10 +257,11 @@ def _vorlage(pg, bilder):
         ansichten.append((f'Übung {uid}', _primaer(pg)))
         if bilder and i == 0:
             pg.screenshot(path=os.path.join(bilder, '2-uebung.png'), full_page=True)
-        pg.evaluate(loese)
+        befunde += [f'{uid}: {b}' for b in pg.evaluate(loese)]
     z = pg.evaluate('LERNPAKET.zustand()')
     offen = [u for u in info['ue'] if not z['ue'].get(u)]
     punkt(not offen, 'Lösbarkeit', 'Alle Übungen sind mit der Musterlösung lösbar.' if not offen else 'Mit der Musterlösung nicht lösbar: ' + ', '.join(offen))
+    punkt(not befunde, 'Bedienung', 'Zurücksetzen und Zeilenumbruch in Ordnung.' if not befunde else 'Befunde: ' + '; '.join(befunde[:8]), gelb=True)
     # Nachweis mit Musterlösung
     pg.evaluate("LERNPAKET.zeige('nachweis')")
     ansichten.append(('Nachweis', _primaer(pg)))
@@ -344,8 +371,11 @@ def _tafel(ctx, url, bilder):
         if pg.evaluate('document.documentElement.scrollWidth') > 1601:
             breit.append(str(i + 1))
     punkt(not leer, 'Tafelbild', f'{n} Szenen; alle zeichnen etwas, alle Werkzeuge einmal ausgelöst.' if not leer else 'Szenen ohne Inhalt: ' + ', '.join(leer))
-    if n > 8:
-        punkt(False, 'Tafelbild', f'{n} Szenen – für etwa 20 Minuten sind höchstens 6–8 sinnvoll.', gelb=True)
+    minuten = pg.evaluate('(PAKET.tafel.szenen || []).reduce((a, s) => a + (Number(s.minuten) || 0), 0)')
+    if minuten > 20:
+        punkt(False, 'Tafelbild', f'Szenen zusammen {minuten} Minuten – der Input dauert höchstens etwa 20 Minuten.', gelb=True)
+    elif not minuten and n > 10:
+        punkt(False, 'Tafelbild', f'{n} Szenen ohne Minutenangabe (szenen[].minuten): Dauer bitte prüfen, höchstens etwa 20 Minuten.', gelb=True)
     pg.evaluate('TAFEL.szene(0)')
     pg.locator('.tafel').focus()
     pg.keyboard.press('ArrowRight')

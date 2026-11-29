@@ -152,11 +152,37 @@
       }); });
     }
     (P.selbsttest || []).forEach(function (q) { if (!FR[q]) fehler.push('Selbsttest-Frage ' + q + ' gibt es nicht.'); });
+    // G3/A11: richtige Option auffällig länger als die anderen → durch Raten lösbar
+    function nackt(t) { return String(t || '').replace(/<[^>]+>/g, '').trim().length; }
+    (P.fragen || []).forEach(function (f) {
+      if (f.typ !== 'mc' || !f.optionen) return;
+      var r = f.optionen.filter(function (o) { return o.richtig; }), w = f.optionen.filter(function (o) { return !o.richtig; });
+      if (r.length !== 1 || !w.length) return;
+      var schnitt = w.reduce(function (a, o) { return a + nackt(o.text); }, 0) / w.length;
+      if (nackt(r[0].text) > 1.25 * schnitt && nackt(r[0].text) - schnitt > 8) hinweise.push(f.id + ': richtige Antwort ist deutlich länger als die anderen (' + nackt(r[0].text) + ' zu Ø ' + Math.round(schnitt) + ' Zeichen) – ratbar (G3, A11).');
+    });
+    // P10: ab Station 3 eine Wiederholungsfrage zu früheren Stationen im Kurz-Check
+    var frueher = {}, frueherFr = {};
+    STATIONEN.forEach(function (s, i) {
+      var eigene = {}; (s.lz || []).forEach(function (z) { eigene[z] = 1; });
+      if (i >= 2 && (s.check || []).length && !(s.check || []).some(function (q) { var f = FR[q] || {}; return f.wiederholung || frueherFr[q] || (frueher[f.lz] && !eigene[f.lz]); }))
+        hinweise.push(s.id + ': Kurz-Check ohne Wiederholungsfrage zu früheren Stationen (P10; Frage mit wiederholung: true kennzeichnen oder Lernziel einer früheren Station).');
+      (s.lz || []).forEach(function (z) { frueher[z] = 1; });
+      (s.check || []).forEach(function (q) { frueherFr[q] = 1; });
+    });
+    // A12: Was eine Aufgabe verlangt (s.erwartet), muss vorher eingeführt sein (Befehlskasten, Inhalt, Beispiel – diese oder frühere Station, Glossar)
+    var bekannt = (P.glossar || []).map(function (g) { return g.begriff; }).join(' ');
+    STATIONEN.concat(UEBUNGEN).forEach(function (s) {
+      bekannt += ' ' + (s.befehle || []).map(function (b) { return b.syntax + ' ' + (b.text || ''); }).join(' ') + ' ' + (s.inhalt || '') + ' ' + JSON.stringify(s.beispiel ? { a: s.beispiel.aufgabe, s: s.beispiel.schritte } : '');
+      (s.erwartet || []).forEach(function (b) { if (bekannt.indexOf(b) < 0) hinweise.push(s.id + ': verlangt „' + b + '“, das vorher nirgends eingeführt wird (A12).'); });
+    });
     if (P.tafel) {  // optionales Tafelbild für den Input (Leitfaden C2)
       var sz = P.tafel.szenen || [];
       if (!window.TAFEL) fehler.push('PAKET.tafel ist gesetzt, aber js/tafel.js ist nicht (vor engine.js) eingebunden.');
       if (!sz.length) fehler.push('Tafelbild ohne Szenen.');
-      if (sz.length > 8) hinweise.push('Tafelbild mit ' + sz.length + ' Szenen – für etwa 20 Minuten sind höchstens 6–8 sinnvoll.');
+      var min = sz.reduce(function (a, x) { return a + (Number(x.minuten) || 0); }, 0);
+      if (min > 20) hinweise.push('Tafelbild: Szenen zusammen ' + min + ' Minuten – der Input dauert höchstens etwa 20 Minuten.');
+      else if (!min && sz.length > 10) hinweise.push('Tafelbild mit ' + sz.length + ' Szenen: Minuten je Szene (minuten) angeben, damit die Dauer prüfbar ist (höchstens etwa 20 Minuten).');
       sz.forEach(function (s, i) {
         var w = 'Tafelbild-Szene ' + (i + 1);
         if (typeof s.zeichne !== 'function') fehler.push(w + ': zeichne-Funktion fehlt.');
@@ -169,6 +195,41 @@
     return { fehler: fehler, hinweise: hinweise };
   }
   function lzIds() { var o = {}; LZ.forEach(function (z) { o[z.id] = 1; }); return o; }
+
+  // „Seite zurücksetzen“ (G5, A15) für Interaktionen mit zuruecksetzen(); die Rückfrage gilt bis zur nächsten Aktion (A16)
+  function zuruecksetzKnopf(obj, iMeld) {
+    var b = el('button', { type: 'button', class: 'zuruecksetzen', text: '↺ Seite zurücksetzen' }), frag = false;
+    function normal() { frag = false; b.textContent = '↺ Seite zurücksetzen'; }
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!frag) { frag = true; b.textContent = 'Wirklich zurücksetzen? Zum Bestätigen nochmal klicken'; document.addEventListener('click', normal, { once: true }); return; }
+      normal(); obj.zuruecksetzen(); iMeld.innerHTML = ''; iMeld.appendChild(msg('Die Seite ist wieder im Ausgangszustand.', ''));
+    });
+    return el('div', { class: 'knoepfe' }, [b]);
+  }
+
+  /* ---------- Tippfehler erkennen (Gestaltungsleitfaden: Rückmeldung) ---------- */
+  // Editierabstand (Levenshtein) zwischen zwei Eingaben, ohne Groß-/Kleinschreibung und doppelte Leerzeichen
+  function abstand(a, b) {
+    a = norm(a); b = norm(b);
+    var v = []; for (var j = 0; j <= b.length; j++) v[j] = j;
+    for (var i = 1; i <= a.length; i++) {
+      var alt = v[0]; v[0] = i;
+      for (var j2 = 1; j2 <= b.length; j2++) {
+        var t = v[j2];
+        v[j2] = Math.min(v[j2] + 1, v[j2 - 1] + 1, alt + (a[i - 1] === b[j2 - 1] ? 0 : 1));
+        alt = t;
+      }
+    }
+    return v[b.length];
+  }
+  // true, wenn die Eingabe nur knapp neben einer akzeptierten Antwort liegt (1 Zeichen bis 4, 2 bis 8, sonst 3)
+  function tippfehler(eingabe, akzeptiert) {
+    return (akzeptiert || []).some(function (a) {
+      var n = norm(a).length, d = abstand(eingabe, a);
+      return d > 0 && d <= (n <= 4 ? 1 : n <= 8 ? 2 : 3);
+    });
+  }
 
   /* ---------- Fragen-Baustein ---------- */
   // modus 'lernen': Prüfen-Knopf, Feedback direkt an der Antwort, Nochmal, Lösung zeigen.
@@ -282,7 +343,9 @@
         feedback: function (r) {
           if (r.score >= 1) return '';
           var t = (f.typisch || []).filter(function (x) { return f.typ === 'zahl' ? zahlLesen(inp.value) === x.wert : norm(inp.value) === norm(x.antwort); })[0];
-          return t ? t.feedback : (f.feedbackFalsch || '');
+          if (t) return t.feedback;
+          if (f.typ === 'text' && tippfehler(inp.value, f.akzeptiert)) return 'Fast – vielleicht ein Tippfehler? Prüfe die Schreibweise.';
+          return f.feedbackFalsch || '';
         },
         sperren: function (b) { inp.disabled = b; },
         zuruecksetzen: function () { inp.value = ''; kennzeichnen(inp, null); },
@@ -469,6 +532,42 @@
     box.appendChild(aus);
     return box;
   }
+  // Gelöstes Beispiel schrittweise (P3, M12): Lernende schalten jeden Schritt selbst weiter; der neue Schritt
+  // ist gerahmt, sein Warum steht direkt dort. Mit beispiel.interaktion zeigt eine Darstellung (gleiches Werkzeug
+  // wie im eigenen Versuch) den Stand nach jedem Schritt: interaktion(box) → { zeige(schritt) }, 0 = Ausgangslage.
+  function beispielSchritte(b) {
+    var se = b.selbsterklaerung, sch = b.schritte || [], k = Math.min(1, sch.length);
+    var wrap = el('div', { class: 'schritte' });
+    var vis = null, ctrl = {};
+    if (typeof b.interaktion === 'function') { vis = el('div', { class: 'bsp-bild' }); wrap.appendChild(vis); ctrl = b.interaktion(vis) || {}; }
+    var liste = el('ol', {});
+    wrap.appendChild(liste);
+    var lis = sch.map(function (x, j) {
+      var warum = (se && se.schritt === j + 1 && x.warum) ? selbsterklaeren(se.frage, x.warum) : (x.warum ? el('div', { class: 'warum', html: 'Warum: ' + x.warum }) : null);
+      var li = el('li', {}, [el('div', { html: x.tun }), warum]);
+      liste.appendChild(li);
+      return li;
+    });
+    var kn = el('div', { class: 'knoepfe' });
+    var bZur = el('button', { type: 'button', text: '◀ Zurück' });
+    var bVor = el('button', { type: 'button', class: 'pruefen', text: 'Nächster Schritt ▶' });
+    var bNeu = el('button', { type: 'button', text: '↺ Von vorn' });
+    var stand = el('span', { class: 'klein', 'aria-live': 'polite' });
+    [bZur, bVor, bNeu, stand].forEach(function (x) { kn.appendChild(x); });
+    wrap.appendChild(kn);
+    function zeichne() {
+      lis.forEach(function (li, j) { li.hidden = j >= k; li.classList.toggle('aktuell', j === k - 1); });
+      bZur.disabled = k <= 1; bVor.disabled = k >= sch.length; bNeu.hidden = k < sch.length;
+      stand.textContent = 'Schritt ' + k + ' von ' + sch.length;
+      if (ctrl.zeige) ctrl.zeige(k);
+    }
+    bVor.addEventListener('click', function () { if (k < sch.length) { k++; zeichne(); } });
+    bZur.addEventListener('click', function () { if (k > 1) { k--; zeichne(); } });
+    bNeu.addEventListener('click', function () { k = 1; zeichne(); });
+    if (sch.length < 2) kn.hidden = true;
+    zeichne();
+    return wrap;
+  }
   // Auftrag zum Mitdenken nach Station oder Übung: skizzieren, zusammenfassen, jemandem erklären
   function mitdenken(md) {
     var box = el('div', { class: 'mitdenken' });
@@ -512,16 +611,16 @@
     m.appendChild(auftrag(s.auftrag || '', s.leitfrage));
     if (s.bild) m.appendChild(el('div', { class: 'bild', html: s.bild }));
     if (s.inhalt) m.appendChild(el('div', { html: s.inhalt }));
+    if ((s.befehle || []).length) {  // Befehlskasten (M11): Syntax mit Platzhaltern, an fester Stelle vor der ersten Aufgabe
+      m.appendChild(el('div', { class: 'befehle' }, [el('div', { html: '⌨ <b>Befehle dieser Seite</b>' }),
+        el('dl', {}, s.befehle.reduce(function (a, b) { return a.concat([el('dt', {}, [el('code', { text: b.syntax })]), el('dd', { html: b.text || '' })]); }, []))]));
+    }
     if (s.beispiel) {
       var bsp = el('details', { class: 'beispiel' });
       if (S.skip.indexOf(s.id) < 0) bsp.open = true;
       bsp.appendChild(el('summary', { text: 'Gelöstes Beispiel: ' + (s.beispiel.titel || '') + ' (überspringbar)' }));
       if (s.beispiel.aufgabe) bsp.appendChild(el('p', { html: s.beispiel.aufgabe }));
-      var se = s.beispiel.selbsterklaerung;  // {schritt: Nummer ab 1, frage}
-      bsp.appendChild(el('ol', {}, (s.beispiel.schritte || []).map(function (x, k) {
-        if (se && se.schritt === k + 1 && x.warum) return el('li', {}, [el('div', { html: x.tun }), selbsterklaeren(se.frage, x.warum)]);
-        return el('li', {}, [el('div', { html: x.tun }), x.warum ? el('div', { class: 'warum', html: 'Warum: ' + x.warum }) : null]);
-      })));
+      bsp.appendChild(beispielSchritte(s.beispiel));
       m.appendChild(bsp);
     }
     if (s.vertiefung) m.appendChild(el('details', {}, [el('summary', { text: 'Genauer erklärt (aufklappen)' }), el('div', { html: s.vertiefung })]));
@@ -545,7 +644,8 @@
         meldung: function (t, art) { iMeld.innerHTML = ''; if (t) iMeld.appendChild(msg(t, art)); }
       }) || {};
       m.appendChild(iMeld);
-      testHaken.push({ art: 'interaktion', obj: obj });
+      if (obj.zuruecksetzen) m.appendChild(zuruecksetzKnopf(obj, iMeld));
+      testHaken.push({ art: 'interaktion', obj: obj, el: ibox });
     }
     if (s.mitdenken) m.appendChild(mitdenken(s.mitdenken));
     if (s.beruf) m.appendChild(msg('<b>Wozu brauchst du das?</b> ' + s.beruf, ''));
@@ -600,7 +700,7 @@
       var ibox = el('div', { class: 'interaktion' }); m.appendChild(ibox);
       var iMeld = el('div', { 'aria-live': 'polite' });
       var obj = u.interaktion(ibox, { erledigt: function (t) { iMeld.innerHTML = ''; iMeld.appendChild(msg('✅ ' + (t || 'Richtig.'), 'ok')); geloest(); }, meldung: function (t, art) { iMeld.innerHTML = ''; if (t) iMeld.appendChild(msg(t, art)); } }) || {};
-      m.appendChild(iMeld); testHaken.push({ art: 'interaktion', obj: obj });
+      m.appendChild(iMeld); if (obj.zuruecksetzen) m.appendChild(zuruecksetzKnopf(obj, iMeld)); testHaken.push({ art: 'interaktion', obj: obj, el: ibox });
     }
     m.appendChild(meld);
     if ((u.tipps || []).length) {
@@ -892,7 +992,9 @@
     zeige: zeige,
     aktuelleTeile: function () { return testHaken; },
     scormAktiv: SC.aktiv,
-    thema: themaUmschalten
+    thema: themaUmschalten,
+    abstand: abstand,
+    tippfehler: tippfehler
   };
 
   render();

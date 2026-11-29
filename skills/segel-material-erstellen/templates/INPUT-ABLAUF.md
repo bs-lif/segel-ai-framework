@@ -2,7 +2,7 @@
 
 > Feste Kopie aus Lernpaket-Kompass v1.2 (`skills/lernpaket-bauen/vorlagen-lehrkraft/input-ablauf.md`). Ablaufplan für einen freiwilligen Input mit Tafelbild; liegt neben dem Paket, nicht im ZIP.
 
-Dauer: **etwa 20 Minuten** · Material: Tafelbild aus dem Lernpaket · Rolle des Inputs: **freiwilliger Einstieg** (Überblick und Neugier), nicht Ersatz für die Stationen
+Dauer: **<Summe der Szenen> Minuten** (aus den Szenen abgeleitet, höchstens etwa 20) · Material: Tafelbild aus dem Lernpaket · Rolle des Inputs: **freiwilliger Einstieg** (Überblick und Neugier), nicht Ersatz für die Stationen
 
 ## Vorbereitung
 

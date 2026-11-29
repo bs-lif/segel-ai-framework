@@ -37,6 +37,10 @@ Das Framework läuft in clientbasierten Agenten-Tools: Claude Code, OpenAI Codex
 
    Das legt `AGENTS.md`, `CLAUDE.md` und die Ordnerstruktur an. Vorhandenes Ausgangsmaterial (PDFs, Präsentationen usw.) kommt nach `eingang/`. Danach das Agenten-Tool in diesem Ordner starten und das gewünschte Material beschreiben. Zum Weiterentwickeln eines vorhandenen Materials denselben Befehl auf dessen Ordner anwenden.
 
+## Rückmeldungen
+
+Wer mit dem Framework arbeitet, sammelt Wünsche und neue Fehlertypen in der `STATUS.md` des Materials unter „Rückmeldung ans Framework“ und gibt diesen Abschnitt an die Person, die das Framework an der Schule betreut. Übernommen wird, was dort entschieden wird.
+
 ## Materialablage
 
 Fertiges Material wird so abgelegt, dass andere Lehrkräfte es weiterentwickeln können: nur selbst erstellte, abgeleitete Dateien, keine Originale des Ausgangsmaterials, unabhängig von der Bereitstellungsform. Einzelheiten: [skills/segel-material-erstellen/references/materialablage.md](skills/segel-material-erstellen/references/materialablage.md).

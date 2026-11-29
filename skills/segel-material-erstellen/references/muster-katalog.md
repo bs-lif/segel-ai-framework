@@ -46,7 +46,7 @@ Grundlage für die Beratung in Phase 1 und für die Durchsicht von Entwürfen. I
 | M9 | Selbsterklärung | „Erkläre in zwei Sätzen …“, danach Musterlösung zum Vergleich | Nach Texten und Videos | P11 |
 | M10 | Peer-Check | Ergebnis mit Mitlernenden vergleichen oder gegenseitig erklären | Pull-Prinzip, Präsenzphasen | P11 |
 | M11 | Befehlskasten | Kasten „Befehle dieser Seite“ an fester Stelle vor der ersten Aufgabe: Syntax mit Platzhaltern, kein fertiger Aufgabenbefehl; Hilfe-Knopf nur für Hänger | Konsolen-Simulationen, gegen A12 | G2 |
-| M12 | Lösungsbeispiel zuerst | Vollständig gelöstes Beispiel mit Begründung je Schritt vor dem ersten eigenen Versuch, überspringbar; an einem entscheidenden Schritt erst die Frage zum Selbsterklären, dann die Begründung aufklappen | Neue Aufgabentypen, Einsteiger | P3 |
+| M12 | Lösungsbeispiel zuerst | Vollständig gelöstes Beispiel mit Begründung je Schritt vor dem ersten eigenen Versuch, überspringbar; an einem entscheidenden Schritt erst die Frage zum Selbsterklären, dann die Begründung aufklappen. Form: schrittweise weiterschalten, interaktiv im selben Werkzeug wie der eigene Versuch, Warum genau an der Stelle, die sich ändert (`gestaltung.md`) | Neue Aufgabentypen, Einsteiger | P3 |
 | M13 | Kurz-Check | 3–5 unbewertete Fragen am Abschnittsende, als „zählt nicht“ markiert, ab Abschnitt 3 mit Wiederholungsfrage | Jedes Material mit Abschnitten | P5, P10 |
 | M14 | Vorwissens-Check | Je Lernziel eine Frage am Anfang, daraus Empfehlung, was übersprungen werden kann | Heterogene Klassen | P3, P11 |
 | M15 | Selbsteinschätzung vorher/nachher | Je Lernziel „Das kann ich schon / noch nicht“ zu Beginn und nach dem Abschlusscheck | SeGeL, Selbststeuerung | P11 |
