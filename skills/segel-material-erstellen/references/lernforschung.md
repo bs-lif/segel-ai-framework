@@ -2,7 +2,7 @@
 
 Worauf sich die Prinzipien (`prinzipien.md`) stützen. Für Rückfragen der Lehrkraft und für Begründungen in der Beratung – nicht in Schülertexte übernehmen.
 
-Inhaltliche Grundlage: Leitfaden „Lernpaket-Kompass – Leitfaden für interaktive Lernpakete“ von Dennis Busch, Lernpaket-Kompass v1.2 (https://github.com/dennismarcbusch/lernpaket-kompass, `docs/leitfaden-lernpakete.md`), dort mit vollständigem Literaturverzeichnis.
+Inhaltliche Grundlage: Leitfaden „Lernpaket-Kompass – Leitfaden für interaktive Lernpakete“ von Dennis Busch, Lernpaket-Kompass v4.1 (https://github.com/dennismarcbusch/lernpaket-kompass, `docs/leitfaden-lernpakete.md`), dort mit vollständigem Literaturverzeichnis.
 
 ## Zahlen richtig lesen
 
@@ -35,7 +35,7 @@ Digitales Lernen ist herkömmlichem Unterricht im Mittel leicht überlegen, wenn
 |---|---|---|
 | Sich selbst abfragen statt nochmal lesen | mittel bis groß; Multiple Choice nicht schlechter als offene Fragen | Kurz-Checks ohne Note in jedem Kapitel |
 | Wiederholung über mehrere Tage verteilt | groß (*g* ≈ 0,7) | Fragen aus früheren Kapiteln wieder aufgreifen |
-| Aufgabentypen gemischt üben | mittel (*g* ≈ 0,4), vor allem bei Verwechselbarem | Übungen und Abschlusscheck mischen |
+| Aufgabentypen gemischt üben | mittel (*g* ≈ 0,4), vor allem bei Verwechselbarem | Übungen und Selbstüberprüfung mischen |
 | Lösungsbeispiel vor dem eigenen Versuch | mittel (*g* ≈ 0,5) | erst vormachen, dann selbst; Könner dürfen überspringen |
 | Freies Ausprobieren ohne Anleitung | schlechter (*d* ≈ −0,4) | nie „probiert mal rum“ ohne Auftrag |
 | Angeleitetes Entdecken (Leitfragen, Hilfen, Rückmeldung) | besser (*d* ≈ 0,3) | Entdecken nur mit Auftrag und Rückmeldung |
@@ -45,7 +45,7 @@ Digitales Lernen ist herkömmlichem Unterricht im Mittel leicht überlegen, wenn
 | Rückmeldung | mittel (*d* ≈ 0,5), stark abhängig von der Art; Lob allein wirkt kaum | Feedback erklärt den Fehler und nennt den nächsten Schritt |
 | Spielelemente | klein bis mittel; Rahmengeschichte und Zusammenarbeit verstärken | Story ja, Punkte und Abzeichen sparsam |
 | Halb vorgefüllte Notizen bzw. Strukturen selbst ergänzen | deutlich besser als nur Lesen | Merkblatt zum Ergänzen statt fertigem Spickzettel |
-| Erlaubter Spickzettel in der Prüfung | kein verlässlicher Vorteil | Merkblatt erst nach dem Abschlusscheck |
+| Erlaubter Spickzettel in der Prüfung | kein verlässlicher Vorteil | Merkblatt erst nach der Selbstüberprüfung |
 | Hilfen, die Einsteigern nützen, bei Fortgeschrittenen | können bremsen (Expertise-Umkehr) | Hilfe anbieten, nicht aufzwingen |
 
 ## Was SeGeL dadurch gestützt wird

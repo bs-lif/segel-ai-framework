@@ -1,69 +1,78 @@
 # Drehbuch: <Thema>
 
-Struktur für SCORM-Pakete im Kompass-Standard (`references/scorm-paket.md`); bei anderen Materialarten sinngemäß.
+Entsteht nach dem Prototyp: Station 1 ist gebaut und ausprobiert, die Rückmeldung der Lehrkraft ist eingearbeitet. Struktur für SCORM-Pakete im Kompass-Standard (`references/scorm-paket.md`, Szenen: `references/szenen.md`); bei anderen Materialarten sinngemäß. Nur den Abschnitt für die gewählte Form ausfüllen (`quellen/KONZEPT.md`).
 
-## Handlungssituation und Figuren
+## Leitsituation, Figuren und Welt
 
 - Betrieb bzw. Situation: …
-- Figur(en): Name, Rolle, Ton (z. B. freundlich-direkt, „du“)
-- Einstiegstext der Figur (2–4 Sätze): …
-
-## 0 Einstieg
-
-- Ablauf und Dauer
-- Lernziele mit Selbsteinschätzung
-- Vorwissens-Check: je Lernziel eine Frage → Empfehlung, was übersprungen werden kann
-- Wichtige Begriffe vorab: siehe Glossar
+- Figur(en): Name, Rolle, Ton (z. B. freundlich-direkt, „du“), Aussehen
+- Einstiegstext der Figur (2–3 Sätze, höchstens etwa 40 Wörter – der einzige Fließtext auf der Startseite): …
+- Welt: Thema, Kulisse, Symbol · Arbeitsmittel aus dem Beruf, die als Szene nachgebaut werden: …
+- Form (aus dem Konzept): A Simulation / B interaktive Illustration (beide im Simulationsmodus, wenn ein Gegenstand alle Kapitel trägt) / C mit Spiel zum Üben / D Lernspiel
 
 ## Glossar
 
-| Begriff | Erklärung (kurz, einfache Sprache) | vorab vorstellen? |
+| Begriff | Erklärung (kurz, einfache Sprache) | neu an Station |
 |---|---|---|
-| | | ☐ |
+| | | S… |
 
-## ① Entdecken – Stationen
+## ① Entdecken – Stationen (ohne Simulations- und Spielmodus)
 
 ### Station 1: <Titel> (LZ…)
 
-- **Auftrag aus der Situation:** …
-- **Leitfrage:** …
-- **Kurz erklärt** (sichtbar, 2–5 Sätze, Bild vor Text): …
-- **Lösungsbeispiel:** Aufgabe … / Schritte mit „Warum“: 1. … 2. … 3. …
-- **Frage zum Selbsterklären** (an Schritt …): „Warum …?“
-- **Mitdenken (optional):** Skizzieren / in eigenen Worten zusammenfassen / jemandem erklären: … Muster: …
-- **Ausprobieren mit Rückmeldung:** Was tun die Lernenden, woran wird Erfolg erkannt? Typische Fehleingaben und ihre Hinweise: …
-- **Hintergrund** (aufklappbar): …
-- **Wozu brauchst du das?** …
-- **Kurz-Check** (3–5 Fragen, zählt nicht): Themen … (ab Station 3 eine Wiederholungsfrage)
+- **Szene:** Was sehen die Lernenden (wie im Beruf, lebensnah)? Was bewegen sie? Woran erkennt das Paket den Erfolg? Wie reagiert die Szene auf typische Fehler?
+- **Auftrag** (Sprechblase, 1–2 Sätze): …
+- **Vorführung „Zeig’s mir“** an einem anderen Fall (2–4 Schritte mit Begründung) · **Frage zum Selbsterklären** an Schritt …: „Warum …?“
+- **Kurz erklärt** (höchstens etwa 40 Wörter) · **Steckbrief/Hintergrund** (aufklappbar) · **Wozu brauchst du das?** …
+- **Befehle dieser Seite** (nur bei Konsolen): Syntax mit Platzhaltern
+- **Kurz-Check** (2–3 Fragen, zählt nicht, mindestens eine schwer zu erraten; zugleich Wissensabfrage zum Überspringen; ab Station 3 eine Wiederholungsfrage): …
+- **Mitdenken (optional):** skizzieren / zusammenfassen / erklären: … Muster: …
+
+## ① Entdecken – Kapitel (nur im Simulationsmodus)
+
+- **Gegenstand** (bleibt über alle Kapitel erhalten): Was zeigt er, welche Befehle, woran sieht man den Zustand?
+- **Fälle:** fürs Entdecken … · für Übungen (neu) … · für Teil A der Selbstüberprüfung (neu) … · fürs Tafelbild …
+
+### Kapitel 1: <Titel> (LZ…)
+
+| Nr. | Auftrag (1–2 Sätze) | Erfolg, wenn … (Zustand) | Kurz erklärt / Tipp | vorgemacht? Frage zum Selbsterklären |
+|---|---|---|---|---|
+| 1 | | | | ja: „Warum …?“ |
+
+- **Kurz-Check** (2–3 Fragen): … · **Mitdenken:** … Muster: …
+
+## ① Entdecken – Level (nur im Spielmodus)
+
+### Level 1: <Titel> (LZ…)
+
+- **Neue Regeln** (so, wie sie im Spiel stehen): … · **Geführter erster Fall:** …
+- **Fälle** (6–10): | Fall | richtige Entscheidung | typischer Fehler | Folge im Spiel und erklärender Satz |
+- **Geschafft, wenn:** … · **Zwischenbilanz:** höchstens drei Fragen, ein Mitdenken-Auftrag
 
 ## ② Üben
 
 ### Übung 1: <Titel> (LZ…), neue Situation: …
 
-- Auftrag: …
-- Musterlösung: …
+- Szene oder Frage: … · Musterlösung: …
 - Tipp 1 (Denkanstoß): … · Tipp 2 (Teillösung): … · Tipp 3 (Lösung mit Begründung): …
 - Reflexionsfrage: … / Musterantwort: …
 
-## ③ Abschlusscheck
+## ③ Selbstüberprüfung
 
-- Teil A und Teil B: siehe `LERNZIELE-NACHWEIS.md`; Fehler wirken sich realistisch aus
+- Teil A und Teil B: siehe `LERNZIELE-UEBERPRUEFUNG.md`; Fehler wirken sich realistisch aus, Rückmeldung erst nach dem Abgeben
 
 ## 4 Abschluss
 
-- Auswertung je Lernziel mit Empfehlung, Selbsteinschätzung nachher
-- **Merkblatt** je Lernziel: zwei Lückensätze mit Lösung, typischer Fehler, kurzes Beispiel, ggf. Schritt-Schema
+- **Merkblatt** je Lernziel: Lückensätze (genau eine Lücke je Zeile, Lösung ein Begriff), typischer Fehler, kurzes Beispiel
 - **Selbsttest:** fünf Fragen aus allen Lernzielen
 
-## Input und Tafelbild (optional – nur wenn ein freiwilliger Input geplant ist)
+## Tafelbild (Variante laut Steckbrief)
 
-Rolle: Einstieg (Überblick, Neugier), nicht Ersatz. Wer nicht teilnimmt, verpasst nichts. Kein erklärender Text auf der Tafel; Erklärungen für Schüler zuschaltbar. Ablaufplan: `quellen/INPUT-ABLAUF.md`.
+Variante: ganzer Input (etwa sechs Szenen, Ablaufplan `quellen/INPUT-ABLAUF.md`) / nur Mittelteil (2–4 Szenen, Hinweise für die Folien `quellen/TAFELBILD-NOTIZEN.md`) / keins. Kein erklärender Text auf der Tafel; Erklärungen für Schüler zuschaltbar; nichts, was in den Stationen fehlt.
 
-| Szene | Station | Was zu sehen ist / was die Lehrkraft auslöst | Vorhersage-Frage an die Klasse | Kernaussage (mündlich) |
-|---|---|---|---|---|
-| 1 … | S… | | | |
-| … (höchstens etwa 6) | | | | |
-| letzte: Sicherung | | | | |
+| Szene | Station | Minuten | Was zu sehen ist / was die Lehrkraft auslöst | Vorhersage-Frage an die Klasse | Kernaussage (mündlich) |
+|---|---|---|---|---|---|
+| 1 … | S… | | | | |
 
 Bewusst offen gelassen (wird in der Station gelöst): …
 
@@ -71,18 +80,18 @@ Bewusst offen gelassen (wird in der Station gelöst): …
 
 | Standard | Status | Wo |
 |---|---|---|
-| P1 Handlungssituation | ☐ | |
-| P2 Vom Leichten zum Schweren, Tipps | ☐ | |
-| P3 Lösungsbeispiele mit Selbsterklären | ☐ | |
+| P3 Vorführung mit Selbsterklären | ☐ | |
 | P4 Entdecken mit Auftrag | ☐ | |
-| P5 Kurz-Checks | ☐ | |
+| P5 Kurz-Check, auch als Wissensabfrage | ☐ | |
 | P6 Feedback, das erklärt | ☐ | |
-| P7 Klare Seiten | ☐ | |
-| P8 Ziele, Übung, Prüfung passen | ☐ | |
+| P7 Klare Bildschirme, Textbudget | ☐ | |
+| P8 Ziele und Selbstüberprüfung passen | ☐ | |
+| P12 Handeln am Gegenstand, jede Station eine Szene | ☐ | |
+| P1 Handlungssituation (Soll) | ☐ | |
+| P2 Vom Leichten zum Schweren (Soll) | ☐ | |
 | P9 Hintergrund/Bedienhilfe getrennt (Soll) | ☐ | |
 | P10 Verteilt wiederholen (Soll) | ☐ | |
-| P11 Selbststeuerung anleiten | ☐ | |
-| P12 Spielelemente (Soll) | ☐ | |
+| P11 Selbststeuerung anleiten (Soll) | ☐ | |
 | P13 Merkblatt (Soll) | ☐ | |
 | G1 Frustration vermeiden | ☐ | |
 | G2 Nichts Uneingeführtes | ☐ | |
@@ -91,4 +100,4 @@ Bewusst offen gelassen (wird in der Station gelöst): …
 | G5 Zurücksetzbar | ☐ | |
 | G6 Echt statt Gedächtnis | ☐ | |
 | Glossar, einfache Sprache, Ton nur mit Text | ☐ | |
-| Input mit Tafelbild (optional) | ☐ / entfällt | Inhalt ⊆ Material, je Szene Station, textfrei, Sicherung am Ende |
+| Tafelbild in der gewählten Variante | ☐ / entfällt | |

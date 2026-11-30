@@ -25,8 +25,8 @@ Grundlage für die Beratung in Phase 1 und für die Durchsicht von Entwürfen. I
 | A17 | Rumprobieren ohne Auftrag | „Probiert einfach mal aus“ ohne Leitfrage und Rückmeldung | Auftrag, Leitfrage, Rückmeldung (M1) | P4 |
 | A18 | Leeres Lob | „Super!“ oder nur ein Punktestand als Rückmeldung | Warum richtig/falsch, nächster Schritt | P6 |
 | A19 | Harte Sperre | Im Entdecken und Üben geht es erst weiter, wenn alles richtig ist | Nächsten Schritt vorschlagen statt sperren; lenken ist erlaubt, wenn ein Ausweg wie „Schritt überspringen“ immer sichtbar bleibt | P11, G1 |
-| A20 | Aufgezwungene Hilfe | Lange Erklärungen und Beispiele sind Pflicht, auch für Könner | Kurzfassung sichtbar, Ausführliches aufklappbar, Vorwissens-Check mit Überspring-Empfehlung (M14) | P3, G1 |
-| A21 | Fertiger Spickzettel | Cheat Sheet zum Herunterladen statt eigener Sicherung, womöglich vor dem Abschlusscheck | Merkblatt zum Ergänzen nach dem Abschlusscheck (M16) | P13 |
+| A20 | Aufgezwungene Hilfe | Lange Erklärungen und Beispiele sind Pflicht, auch für Könner | Kurzfassung sichtbar, Ausführliches aufklappbar, Überspringen mit Wissensabfrage (M14) | P3, G1 |
+| A21 | Fertiger Spickzettel | Cheat Sheet zum Herunterladen statt eigener Sicherung, womöglich vor der Selbstüberprüfung | Merkblatt zum Ergänzen nach der Selbstüberprüfung (M16) | P13 |
 | A22 | Rangliste | Vergleich mit Mitlernenden, Punkte als Selbstzweck | Fortschritt an Lernzielen oder eigener früherer Leistung | P12 |
 | A23 | Lerntypen-Varianten | Eigene Fassungen für „visuelle“ oder „auditive“ Lerntypen | Nicht belegt – stattdessen Text und Bild zusammen für alle | P7 |
 | A24 | Verführerische Details | Interessante, aber unwichtige Nebenfakten, Deko-Bilder oder Witze mitten in der Erklärung | Weglassen; Unterhaltsames höchstens im Einstieg | P7 |
@@ -37,7 +37,7 @@ Grundlage für die Beratung in Phase 1 und für die Durchsicht von Entwürfen. I
 |---|---|---|---|---|
 | M1 | Vorhersage | „Was passiert, wenn …?“ – erst vermuten, dann ausprobieren, dann erklären | Befehle, Konfigurationen, Abläufe | P4 |
 | M2 | Fehlersuche | Fehlerhafte Konfiguration, Code oder Ausgabe; Fehler finden und begründen | Technik-Themen, Vertiefung | P2 |
-| M3 | Gestufte Hilfen | Immer drei Stufen, einzeln anzufordern: Denkanstoß, Teillösung bzw. Verweis, Lösung mit Begründung; zählen im Üben nicht, im Abschlusscheck gibt es keine | Aufgaben mit Hängergefahr | P2 |
+| M3 | Gestufte Hilfen | Immer drei Stufen, einzeln anzufordern: Denkanstoß, Teillösung bzw. Verweis, Lösung mit Begründung; zählen im Üben nicht, in der Selbstüberprüfung gibt es keine | Aufgaben mit Hängergefahr | P2 |
 | M4 | Wahlpfade | Basis- und Expertenpfad, Wahlaufgaben | Heterogene Klassen | P11 |
 | M5 | Transfer | Gelerntes auf einen neuen, eigenen Fall anwenden | Abschluss eines Abschnitts | P2 |
 | M6 | Zuordnen mit Begründung | Sortieren oder Zuordnen, mindestens ein Fall mit Begründung | Begriffe, Kategorien | P5 |
@@ -48,9 +48,9 @@ Grundlage für die Beratung in Phase 1 und für die Durchsicht von Entwürfen. I
 | M11 | Befehlskasten | Kasten „Befehle dieser Seite“ an fester Stelle vor der ersten Aufgabe: Syntax mit Platzhaltern, kein fertiger Aufgabenbefehl; Hilfe-Knopf nur für Hänger | Konsolen-Simulationen, gegen A12 | G2 |
 | M12 | Lösungsbeispiel zuerst | Vollständig gelöstes Beispiel mit Begründung je Schritt vor dem ersten eigenen Versuch, überspringbar; an einem entscheidenden Schritt erst die Frage zum Selbsterklären, dann die Begründung aufklappen. Form: schrittweise weiterschalten, interaktiv im selben Werkzeug wie der eigene Versuch, Warum genau an der Stelle, die sich ändert (`gestaltung.md`) | Neue Aufgabentypen, Einsteiger | P3 |
 | M13 | Kurz-Check | 3–5 unbewertete Fragen am Abschnittsende, als „zählt nicht“ markiert, ab Abschnitt 3 mit Wiederholungsfrage | Jedes Material mit Abschnitten | P5, P10 |
-| M14 | Vorwissens-Check | Je Lernziel eine Frage am Anfang, daraus Empfehlung, was übersprungen werden kann | Heterogene Klassen | P3, P11 |
-| M15 | Selbsteinschätzung vorher/nachher | Je Lernziel „Das kann ich schon / noch nicht“ zu Beginn und nach dem Abschlusscheck | SeGeL, Selbststeuerung | P11 |
-| M16 | Merkblatt zum Ergänzen | Halb vorgefülltes Merkblatt je Lernziel nach dem Abschlusscheck, aus dem Gedächtnis ergänzen, mit Muster vergleichen, Selbsttest zum späteren Wiederholen | Abschluss, Lernportfolio | P13, P10 |
+| M14 | Überspringen mit Wissensabfrage | Wer eine Station überspringen will, beantwortet ihren Kurz-Check vorher ohne Hilfe; alle richtig, ein Versuch (macht die Vorlage) | Heterogene Klassen | P3, P11 |
+| M15 | Selbsteinschätzung vorher/nachher | Je Lernziel „Das kann ich schon / noch nicht“ an der Station und neben dem Ergebnis der Selbstüberprüfung | SeGeL, Selbststeuerung | P11 |
+| M16 | Merkblatt zum Ergänzen | Halb vorgefülltes Merkblatt je Lernziel nach der Selbstüberprüfung, aus dem Gedächtnis ergänzen, mit Muster vergleichen, Selbsttest zum späteren Wiederholen | Abschluss, Lernportfolio | P13, P10 |
 | M17 | Glossar mit Vortraining | Alle Fachbegriffe jederzeit nachschlagbar, die drei bis fünf wichtigsten am Anfang vorgestellt | Begriffsreiche Themen, Lernende, die Deutsch lernen | P7 |
 | M18 | Mitdenken-Auftrag | Kurz skizzieren, in eigenen Worten zusammenfassen oder jemandem erklären, mit Muster zum Vergleich | Nach Stationen und Übungen | P3 |
-| M19 | Input mit Tafelbild | Freiwilliger Lehrer-Input mit den Bildern des Materials, textfrei, je Szene Vorhersagen → Klicken → Deuten | Simulationen, Abläufe, Vergleiche | P4, P7 |
+| M19 | Input mit Tafelbild | Lehrer-Input mit den Szenen des Materials (ganzer Input oder Mittelteil), textfrei, je Szene Vorhersagen → Klicken → Deuten | Simulationen, Abläufe, Vergleiche | P4, P7 |

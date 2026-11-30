@@ -7,7 +7,7 @@ Das segel-ai-framework ist ein Agent-Skills-Framework, mit dem Lehrkräfte an Be
 1. **Gemeinsame Standards** gelten für jedes Material: 13 Prinzipien aus der Lernforschung und 6 Grundsätze aus der Praxis ([prinzipien.md](skills/segel-material-erstellen/references/prinzipien.md), Begründungen in [lernforschung.md](skills/segel-material-erstellen/references/lernforschung.md)).
 2. **Standardvorgehen** für SCORM-Lernpakete ist das Format des Lernpaket-Kompass mit einheitlicher Paketvorlage, automatischem Durchlauftest und Auswertung nach dem Einsatz ([scorm-paket.md](skills/segel-material-erstellen/references/scorm-paket.md)). Abweichungen sind möglich und werden im Projekt begründet.
 
-Prinzipien, Paketvorlage und Werkzeuge stammen inhaltlich bzw. als feste Kopie aus dem [Lernpaket-Kompass](https://github.com/dennismarcbusch/lernpaket-kompass) von Dennis Busch (Stand v1.2), mit dem auch die Lernpakete von [PING](https://github.com/dennismarcbusch/PING) entstehen.
+Prinzipien, Paketvorlage und Werkzeuge stammen inhaltlich bzw. als feste Kopie aus dem [Lernpaket-Kompass](https://github.com/dennismarcbusch/lernpaket-kompass) von Dennis Busch (Stand v4.1), mit dem auch die Lernpakete von [PING](https://github.com/dennismarcbusch/PING) entstehen.
 
 Der automatische Durchlauftest (`pruefe_paket.py`) braucht für den Browser-Teil Playwright: `pip install playwright` und `playwright install chromium`. Liegt Chromium an anderer Stelle (z. B. vorinstalliert in Cloud-Umgebungen), gibt die Umgebungsvariable `PW_CHROMIUM` den Pfad zur ausführbaren Datei an.
 
@@ -52,3 +52,13 @@ In Cloud-Umgebungen mit geklontem Repo (z. B. claude.ai-Projekte mit Code-Ausfü
 > Arbeite nach `segel-ai-framework/skills/segel-material-erstellen/SKILL.md`. Die Prüfskripte liegen im Unterordner `scripts/` dieses Skills.
 
 Genutzt wird dabei der Stand, der auf GitHub liegt.
+
+## Wartung: neuer Stand des Lernpaket-Kompass
+
+Vorlage und Skripte für SCORM-Pakete sind eine feste Kopie aus dem Lernpaket-Kompass mit eigenen Anpassungen. Für ein Update:
+
+1. `python wartung/kompass_abgleich.py --alt dennismarcbusch/lernpaket-kompass@<alt> --neu dennismarcbusch/lernpaket-kompass@<neu> --aus <ordner>` zeigt, was sich geändert hat.
+2. `python wartung/kompass_uebernahme.py <ordner> --stand <neu>` kopiert den neuen Stand und setzt die eigenen Anpassungen neu (`wartung/anpassungen.py`, `vorlage/css/segel.css`). Greift eine Anpassung nicht mehr, bricht das Skript ab und nennt sie.
+3. Referenzen inhaltlich nachziehen, Testpaket bauen und mit `pruefe_paket.py` prüfen.
+
+Eigene Änderungen an Engine, Tafelbild oder Skripten gehören in `wartung/anpassungen.py`, nicht direkt in die Kopien.

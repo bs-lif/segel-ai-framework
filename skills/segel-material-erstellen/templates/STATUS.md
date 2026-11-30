@@ -10,17 +10,20 @@
 | **Fach / Beruf / Jahrgang** | |
 | **Lehrplanbezug** | Lernfeld bzw. Lehrplanabschnitt |
 | **Materialart** | z. B. SCORM-Lernpaket (Kompass-Standard), Guide, Checkliste |
+| **Arbeitsmittel aus dem Beruf** | Dokumente, Programme, Geräte, Gespräche, die als Szene nachgebaut werden |
+| **Kerninhalte** | Regeln, Begriffe, Einteilungen, Abläufe, die am Ende sitzen müssen |
 | **Lernende** | Vorwissen, Motivation, Erfahrung mit selbstständigem Lernen; Deutsch als Zweitsprache, Hör- oder Sehbeeinträchtigung |
-| **Einsatzform** | SeGeL (Standard); Teile auch im klassischen Unterricht nutzbar; freiwilliger Input mit Tafelbild ja/nein |
+| **Einsatzform** | SeGeL (Standard); Teile auch im klassischen Unterricht nutzbar; Tafelbild: ganzer Input / nur Mittelteil / keins |
 | **Geräte** | PC / Tablet / beides |
-| **Gesamtzeit** | min, inkl. Input, Übung, Selbstüberprüfung bzw. Abschlusscheck und Vertiefung |
+| **Gesamtzeit** | min, inkl. Input, Übung, Selbstüberprüfung und Vertiefung |
 | **Handlungssituation** | Betrieb bzw. Alltagssituation, Auftrag, ggf. Figur |
-| **Typische Fehler und Fehlvorstellungen** | 1. … 2. … 3. … (mindestens drei) |
+| **Typische Fehler und Fehlvorstellungen** | 1. … 2. … 3. … (drei für den Anfang, vollständig fürs Drehbuch) |
+| **Form** | nach den Lernzielen im Konzept gewählt: A Simulation · B interaktive Illustration · C mit Spiel zum Üben · D Lernspiel |
 | **Paket-ID** | `<präfix>-<name>` (nur bei SCORM; Präfix für Projekt oder Fach, z. B. `ping-`) |
 
 ## Lernziele
 
-Siehe `quellen/LERNZIELE-NACHWEIS.md`.
+Siehe `quellen/LERNZIELE-UEBERPRUEFUNG.md`.
 
 ## Gliederung
 

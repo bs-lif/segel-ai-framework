@@ -1,12 +1,15 @@
 /* =====================================================================
-   Tafelbild-Baustein der Kompass-Vorlage (optional, Leitfaden C2)
-   Präsentationsmodus für den freiwilligen Lehrer-Input: dieselben
-   interaktiven Bilder wie im Paket, aber groß, ohne erklärenden Text,
-   Schritt für Schritt per Klick, Pfeiltaste oder Presenter.
+   Tafelbild-Baustein der Kompass-Vorlage (Leitfaden C2)
+   Präsentationsmodus für den Mittelteil eines Inputs (Erklären und Beispiel):
+   dieselben interaktiven Bilder wie im Paket, aber groß, ohne erklärenden
+   Text, Schritt für Schritt per Klick, Pfeiltaste oder Presenter. Einstieg,
+   Üben und Sicherung des Inputs laufen auf den Folien der Lehrkraft; ab wo
+   das Tafelbild übernimmt, steht in deren Notizen (Vorlage dafür im Skill
+   lernpaket-bauen: tafelbild-notizen.md). Zwei bis vier Szenen genügen.
    Diese Datei wird NICHT pro Paket verändert. Ohne PAKET.tafel tut sie nichts.
 
    Inhalt (in js/inhalt.js): PAKET.tafel = {
-     titel, dauer,
+     titel,
      szenen: [{ id, titel, station: 'S1', erklaerung: 'HTML',
                 zeichne: function (buehne, api) { …; return { aufraeumen } } }]
    }
@@ -14,11 +17,10 @@
                   gruppe, an, aktion(an, knopf) })  → { setze(an), knopf }
    api.praesentation   true, wenn ohne Erklärungen gestartet (#tafel)
 
-   Zugänge: Knopf „Tafelbild“ in der Kopfzeile, Karte auf der Startseite
-   (engine.js ruft TAFEL.startKarte() auf), Adresse index.html#tafel
-   (Präsentation) bzw. #tafel-3 (ab Szene 3).
+   Zugänge: Knopf „Tafelbild“ in der Kopfzeile, Adresse index.html#tafel
+   (Präsentation, z. B. als Link aus den Folien) bzw. #tafel-3 (ab Szene 3).
+   Auf der Startseite steht kein eigener Hinweis: Sie bleibt Überblick.
    Speichert nichts: kein suspend_data, kein localStorage, keine SCORM-Werte.
-   Ausnahme (Anpassung gegenüber Kompass v1.2): Der Knopf Hell/Dunkel ruft LERNPAKET.thema() der Engine, die nur die Anzeige-Wahl merkt.
    Einbinden VOR engine.js; nutzt window.LERNPAKET nur für Stationslinks.
    ===================================================================== */
 (function () {
@@ -54,7 +56,7 @@
         D.punkte, D.titel,
         el('div', { class: 'tafel-rechts' }, [
           el('button', { type: 'button', class: 'tafel-mini', title: 'Tastenkürzel (?)', 'aria-label': 'Tastenkürzel anzeigen', text: '⌨', onclick: function () { D.hilfe.hidden = !D.hilfe.hidden; } }),
-          el('button', { type: 'button', class: 'tafel-mini', title: 'Hell/Dunkel', 'aria-label': 'Hell oder dunkel anzeigen', html: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="display:block"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>', onclick: function () { if (window.LERNPAKET && window.LERNPAKET.thema) window.LERNPAKET.thema(); } }),  // Anpassung gegenüber Kompass v1.2: Dark Mode
+          el('button', { type: 'button', class: 'tafel-mini', title: 'Hell/Dunkel', 'aria-label': 'Hell oder dunkel anzeigen', html: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="display:block"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>', onclick: function () { if (window.LERNPAKET && window.LERNPAKET.thema) window.LERNPAKET.thema(); } }),  // Anpassung des Frameworks
           el('button', { type: 'button', class: 'tafel-mini', title: 'Vollbild (F)', 'aria-label': 'Vollbild', text: '⛶', onclick: vollbild }),
           el('button', { type: 'button', class: 'tafel-mini', title: 'Schließen (Esc)', 'aria-label': 'Tafelbild schließen', text: '✕', onclick: schliessen })
         ])
@@ -144,7 +146,7 @@
         }
         b.addEventListener('click', klick);
         if (typ === 'modus') (gruppen[w.gruppe || 'modus'] = gruppen[w.gruppe || 'modus'] || []).push(h);
-        if (w.taste) {
+        if (w.taste) {  // Anpassung des Frameworks: fest belegte Tasten nicht überschreiben
           if (/^[1-9epwf?]$/i.test(w.taste)) console.error('Tafelbild: Werkzeug-Taste „' + w.taste + '“ ist fest belegt (1–9 Szenen, E, P, W, F, ?). Andere Taste wählen.');
           else Z.tasten[w.taste.toLowerCase()] = klick;
         }
@@ -177,7 +179,7 @@
       var st = (P.stationen || []), k = -1;
       st.forEach(function (x, j) { if (x.id === s.station) k = j; });
       if (k >= 0 && window.LERNPAKET) {
-        D.erkl.appendChild(el('button', { type: 'button', class: 'tafel-station', html: 'Vertieft in <b>Station ' + (k + 1) + ': ' + st[k].titel + '</b> →', onclick: function () { schliessen(); window.LERNPAKET.zeige('entdecken', k); } }));
+        D.erkl.appendChild(el('button', { type: 'button', class: 'tafel-station', html: 'Vertieft in <b>' + (P.spielwelt ? 'Level ' : P.simulation ? 'Kapitel ' : 'Station ') + (k + 1) + ': ' + st[k].titel + '</b> →', onclick: function () { schliessen(); window.LERNPAKET.zeige('entdecken', k); } }));
       } else {
         D.erkl.appendChild(el('p', { class: 'klein', text: 'Die passende Station folgt im Ausbau des Pakets.' }));
       }
@@ -249,20 +251,9 @@
   function kopfKnopf() {
     var kopf = document.querySelector('.kopf');
     if (!kopf || kopf.querySelector('.tafel-knopf')) return;
-    var b = el('button', { type: 'button', class: 'tafel-knopf', title: 'Tafelbild: der Überblick aus dem Unterricht', 'aria-label': 'Tafelbild öffnen', html: TAFEL_ICON + '<span>Tafelbild</span>', onclick: function () { oeffnen({}); } });
+    var b = el('button', { type: 'button', class: 'tafel-knopf', title: 'Tafelbild: die Bilder aus dem Unterricht, groß und Schritt für Schritt', 'aria-label': 'Tafelbild öffnen', html: TAFEL_ICON + '<span>Tafelbild</span>', onclick: function () { oeffnen({}); } });
     var fp = document.getElementById('fortschritt');
     kopf.insertBefore(b, fp && fp.parentNode === kopf ? fp : null);
-  }
-  // Karte für die Startseite; engine.js hängt sie in vStart() ein
-  function startKarte() {
-    return el('div', { class: 'card tafel-hinweis' }, [
-      el('div', { class: 'tafel-hinweis-icon', html: TAFEL_ICON, 'aria-hidden': 'true' }),
-      el('div', {}, [
-        el('h2', { text: 'Lieber erst gemeinsam?' }),
-        el('p', { html: 'Zu diesem Paket gibt es einen <b>freiwilligen Input</b> von etwa ' + (T.dauer || '20 Minuten') + '. Ob du teilnimmst oder gleich hier startest, entscheidest du. Das Tafelbild aus dem Input kannst du dir jederzeit selbst ansehen – mit Erklärungen. Du findest es auch oben unter <b>Tafelbild</b>.' }),
-        el('button', { type: 'button', html: TAFEL_ICON + ' Tafelbild ansehen', onclick: function () { oeffnen({}); } })
-      ])
-    ]);
   }
   function ausAdresse() {
     var m = /^#tafel(?:-(\d+))?$/.exec(location.hash || '');
@@ -270,8 +261,8 @@
   }
 
   window.TAFEL = {
-    version: '1.0',
-    oeffnen: oeffnen, schliessen: schliessen, szene: szene, startKarte: startKarte,
+    version: '4.1',
+    oeffnen: oeffnen, schliessen: schliessen, szene: szene,
     zustand: function () { return { offen: Z.offen, szene: Z.i, erklaerungen: Z.erkl, praesentation: Z.praes, stift: Z.stift, anzahl: SZ.length }; }
   };
   kopfKnopf();

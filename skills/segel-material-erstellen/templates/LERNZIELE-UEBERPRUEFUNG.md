@@ -1,18 +1,18 @@
-# Lernziele und Nachweis: <Thema>
+# Lernziele und Selbstüberprüfung: <Thema>
 
-Erst Ziele und Nachweis, dann Inhalte (P8). Bei SCORM-Paketen: Abschlusscheck bestanden ab 80 %, beliebig oft wiederholbar, bestes Ergebnis zählt.
+Erst Ziele und Überprüfung, dann Inhalte (P8). Entsteht direkt nach dem Steckbrief, vor dem Konzept. Bei SCORM-Paketen zählt die Selbstüberprüfung nicht: ab 80 % sitzt das Thema, beliebig oft wiederholbar. Der Kompetenznachweis liegt außerhalb des Pakets.
 
 ## Lernziele (Schülersprache, beobachtbares Verb)
 
-| Nr. | Lernziel | Kurzname |
+| Nr. | Lernziel | Etikett (höchstens vier Wörter) |
 |---|---|---|
 | LZ1 | Ich kann … | |
 | LZ2 | Ich kann … | |
 | LZ3 | Ich kann … | |
 
-## Abschlusscheck bzw. Selbstüberprüfung
+## Selbstüberprüfung
 
-**Teil A – Handlungsaufgabe in neuer Situation (ohne Tipps)**
+**Teil A – Handlungsaufgabe in neuer Situation (ohne Tipps, ohne Rückmeldung während der Bearbeitung)**
 
 Situation: … (anderer Kunde, anderes Gerät als in den Stationen)
 Auftrag: …

@@ -1,0 +1,63 @@
+/* Anpassungen des segel-ai-frameworks gegenüber der Kompass-Vorlage.
+   Eigene Datei, wird nach stil.css, baukasten.css und tafel.css geladen und bei Kompass-Updates erhalten
+   (wartung/kompass_uebernahme.py). stil.css und die anderen Kompass-Dateien nicht verändern.
+   1. Farben bei Rot-Grün-Schwäche: satteres Rot, Hinweis in hellem Gelb statt Ocker (Ocker wirkte wie Falsch-Rot),
+      grüne und gelbe Schrift über eigene Variablen.
+   2. Hell und dunkel: Das Paket folgt der Systemeinstellung, der Knopf Hell/Dunkel im Kopf und im Tafelbild
+      schaltet um (engine.js setzt data-theme). Gedruckt wird immer hell. Gegenstände in Szenen (Dokument,
+      Papier) bleiben hell wie im Original.
+   3. Zusätzliche Bausteine: Befehlskasten, Beispiel Schritt für Schritt, ✓/✗ an Antworten, Knopf Hell/Dunkel. */
+
+:root{
+  color-scheme:light; --on-ink:#ffffff; --on-ok:#ffffff; --feld:#ffffff;
+  --ok-text:#178a4c; --bad:#dc2626; --bad-soft:#fecaca;
+  --warn:#ca8a04; --warn-soft:#fef9c3; --warn-text:#854d0e; --warn-ink:var(--ink);
+}
+
+/* Feste Weißtöne der Vorlage auf Variablen umstellen */
+input[type=text],input[type=number],textarea,select{background:var(--feld)}
+.skala label:has(input:checked){color:var(--on-ink)}
+.pfad-punkt.fertig,.lp-teil.fertig .lp-nr,.lp-punkt.fertig,.sim-punkt.fertig{color:var(--on-ok)}
+.chip.ok,.ziel-chip.ok{color:var(--ok-text)}
+.kopf .chip.ok{color:#178a4c}
+.tabs button.aktiv,.tabs button.aktiv:hover{color:#1a2130}
+.badge.zaehlt-nicht{color:var(--warn-text)}
+.msg.warn{color:var(--warn-ink)}
+.muster{background:var(--accent-soft);border-color:var(--accent)}
+.tafel-punkte button.aktiv,.tafel button[aria-pressed="true"]{color:var(--on-ink)}
+.tafel-weiter{color:var(--accent-ink)}
+.kit-dok{--ink:#1a2130;--ink-soft:#485263;--muted:#6a7383;--line:#e4dccb;color:var(--ink)}
+
+/* Dunkel */
+@media screen{
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0f141c; --card:#171d28; --card2:#1e2533; --ink:#e6eaf2; --ink-soft:#b3bccb; --muted:#8d97a8; --line:#2e3747;
+    --ok:#4ade80; --ok-soft:#14532d; --ok-text:#4ade80; --on-ok:#0b1a10; --bad:#f07070; --bad-soft:#3a1b1d;
+    --warn:#facc15; --warn-soft:#26240f; --warn-text:#fde68a; --warn-ink:#fde68a;
+    --canvas:#131925; --grid:#273041; --k1:#1e2533; --k2:#283041; --k3:#323c50;
+    --shadow:0 1px 2px rgba(0,0,0,.45),0 6px 20px rgba(0,0,0,.35);
+    --on-ink:#0f141c; --feld:#10151e; --accent-ink:#0b1220;
+  }
+  :root[data-theme="dark"][data-thema="technik"]{--accent:#818cf8;--accent-soft:#25264a}
+  :root[data-theme="dark"][data-thema="wirtschaft"]{--accent:#2dd4bf;--accent-soft:#123634}
+  :root[data-theme="dark"][data-thema="sprache"]{--accent:#f472b6;--accent-soft:#3d1a2c}
+  :root[data-theme="dark"][data-thema="natur"]{--accent:#86efac;--accent-soft:#163322}
+  :root[data-theme="dark"][data-thema="gesundheit"]{--accent:#22d3ee;--accent-soft:#11323b}
+  :root[data-theme="dark"][data-thema="gestaltung"]{--accent:#fb923c;--accent-soft:#3d2312}
+}
+
+/* Zusätzliche Bausteine */
+.schritte li{padding:.25rem .4rem;border:2px solid transparent;border-radius:6px}
+.schritte li.aktuell{border-color:var(--warn)}
+.bsp-bild{margin:.4rem 0}
+.befehle{border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;margin:.6rem 0;background:var(--card2)}
+.befehle dl,.feld dl{margin:.3rem 0 0}.befehle dt,.feld dt{margin-top:.25rem}.befehle dd,.feld dd{margin:0 0 0 1rem;font-size:.92rem}
+.frage .zfeld{display:flex;gap:6px;align-items:center}
+.kennz{font-weight:700;min-width:1em}
+.kennz.ok{color:var(--ok-text)}
+.kennz.bad{color:var(--bad)}
+.frage label.opt.richtig::after{content:'✓';margin-left:auto;padding-left:8px;font-weight:700;color:var(--ok-text)}
+.frage label.opt.falsch::after{content:'✗';margin-left:auto;padding-left:8px;font-weight:700;color:var(--bad)}
+.thema-knopf{min-width:40px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center}
+@media print{.noprint{display:none!important}}

@@ -17,10 +17,12 @@ Was von einem fertigen Material aufbewahrt und bereitgestellt wird, damit andere
 ├── STATUS.md             Pflicht: Steckbrief, Gliederung, Entscheidungen, offene Punkte
 ├── quellen/
 │   ├── stoff.md          Pflicht: abgeleitete Stoffsammlung (ersetzt das Ausgangsmaterial)
-│   ├── LERNZIELE-NACHWEIS.md  Lernziele mit Abschlusscheck bzw. Selbstüberprüfung
+│   ├── LERNZIELE-UEBERPRUEFUNG.md  Lernziele mit Selbstüberprüfung
+│   ├── KONZEPT.md        bei Lernpaketen: gewählte Form mit Begründung
 │   ├── DREHBUCH.md       Ablauf, Stationen, Übungen, Prüftabelle der Standards
-│   ├── paket/            bei SCORM im Kompass-Standard: Paketquelle (index.html, js/inhalt.js, …)
-│   ├── INPUT-ABLAUF.md   bei Input mit Tafelbild: Ablaufplan für die Lehrkraft (auch nach ausgabe/)
+│   ├── paket/            bei SCORM im Kompass-Standard: Paket; Quelle des Inhalts ist paket/quelle/ (paket.js, fragen.md)
+│   ├── INPUT-ABLAUF.md   bei ganzem Input als Tafelbild: Ablaufplan für die Lehrkraft (auch nach ausgabe/)
+│   ├── TAFELBILD-NOTIZEN.md  bei Tafelbild als Mittelteil: Hinweise für die Folien (auch nach ausgabe/)
 │   ├── szenario*.json    bei Simulationen: einzige Quelle für Fragen, Antworten, Ausgaben
 │   ├── referenz/         bei Simulationen: selbst erzeugte Rohausgaben der Zielsoftware
 │   ├── vorlagen/         bei eigenen Lösungen: Vorlagen, aus denen das Material erzeugt wird

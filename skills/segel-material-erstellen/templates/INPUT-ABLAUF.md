@@ -1,6 +1,6 @@
 # Input „<Thema>“ – Ablaufplan für die Lehrkraft
 
-> Feste Kopie aus Lernpaket-Kompass v1.2 (`skills/lernpaket-bauen/vorlagen-lehrkraft/input-ablauf.md`). Ablaufplan für einen freiwilligen Input mit Tafelbild; liegt neben dem Paket, nicht im ZIP.
+> Eigene Vorlage des Frameworks (ursprünglich aus Lernpaket-Kompass v1.2) für die Variante „ganzer Input als Tafelbild“ (`tafel.umfang: 'input'`); liegt neben dem Paket, nicht im ZIP. Für die Variante „nur Mittelteil“: `TAFELBILD-NOTIZEN.md`.
 
 Dauer: **<Summe der Szenen> Minuten** (aus den Szenen abgeleitet, höchstens etwa 20) · Material: Tafelbild aus dem Lernpaket · Rolle des Inputs: **freiwilliger Einstieg** (Überblick und Neugier), nicht Ersatz für die Stationen
 
@@ -26,7 +26,7 @@ Leitfrage über allen Szenen: **„<Leitfrage aus der Leitsituation>“**
 | 0:00–2:00 | Einstieg | – | <Situation aus der Leitsituation> | Vermutungen sammeln, nicht auflösen | – |
 | … | 1 … | | | | |
 | … | letzte Szene (Sicherung) | | | | |
-| 19:00–20:00 | Übergang | Esc | „Im Paket startet ihr mit Station 1. Wer dabei war, darf den Vorwissens-Check machen und überspringen, was sitzt.“ | – | – |
+| 19:00–20:00 | Übergang | Esc | „Im Paket startet ihr mit Station 1. Wer dabei war, kann eine Station überspringen, wenn er ihren Kurz-Check vorher schafft.“ | – | – |
 
 Alle Zahlen in dieser Tabelle sind mit dem Paket nachgeprüft.
 
