@@ -61,3 +61,7 @@ input[type=text],input[type=number],textarea,select{background:var(--feld)}
 .frage label.opt.falsch::after{content:'✗';margin-left:auto;padding-left:8px;font-weight:700;color:var(--bad)}
 .thema-knopf{min-width:40px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center}
 @media print{.noprint{display:none!important}}
+
+/* Stoppgrund: Stelle, an der es weitergeht, kurz hervorheben (v1.1) */
+.stopp{outline:3px solid var(--warn);outline-offset:4px;border-radius:12px}
+@media (prefers-reduced-motion:no-preference){.stopp{animation:stopp-puls 1.1s ease-out 3}@keyframes stopp-puls{0%{outline-offset:12px;outline-color:transparent}60%{outline-offset:4px;outline-color:var(--warn)}100%{outline-offset:4px}}}

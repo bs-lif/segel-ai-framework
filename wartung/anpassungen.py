@@ -258,3 +258,114 @@ DATEIEN = {  # Pfad im Skill -> Liste der Anpassungen
     'scripts/paket.py': PAKET_PY,
     'scripts/pruefe_paket.py': PRUEFE_PY,
 }
+
+# ---------------------------------------------------------------------------------------------------------
+# v1.1 (2026-12-03, Rückmeldung von Azubis zu einem Elektro-Paket ITT11):
+# Antworten und Szenen bleiben in der Sitzung erhalten, offene Station zeigt den Stoppgrund,
+# Teil A im Abschluss mit Antwort, Lösung und Erklärung, Kurz-Check zählt nur den ersten Versuch als „auf Anhieb“.
+SITZUNG_VAR = """  var suNr = 0;           // SeGeL: Nummer des Versuchs in dieser Sitzung (Schlüssel für gemerkte Szenen)
+  var SITZUNG = { szenen: {}, fragen: {}, checks: {} };  // SeGeL: Antworten und Szenen dieser Sitzung, nicht gespeichert (suspend_data hat nur 4096 Zeichen)
+"""
+
+SZENE_START = r"""    // SeGeL: Die Szene bleibt in der Sitzung erhalten (Hin- und Herschalten). Sie spricht über eine Weiterleitung
+    // mit der jeweils aktuellen Ansicht; Szenen ohne zuruecksetzen() bekommen „Szene neu beginnen“.
+    b.start = function () {
+      var key = modus === 'pruefung' ? 'A' + suNr : ANSICHT.teil + '|' + ANSICHT.i + '|' + modus;
+      var alt = SITZUNG.szenen[key];
+      if (alt && alt.x === x) {
+        alt.box.classList.remove('demo');
+        box.parentNode.replaceChild(alt.box, box); box = b.box = alt.box; alt.ziel.api = api; b.obj = alt.obj; b.merk = alt; b.ordne();
+        if (alt.erledigt) setTimeout(function () { api.erledigt(alt.erledigt); }, 0);
+        if (!b.obj.zuruecksetzen && modus !== 'pruefung') iMeld.parentNode.appendChild(el('button', { type: 'button', class: 'ruhig klein', text: '↺ Szene neu beginnen', onclick: function () { delete SITZUNG.szenen[key]; render(); } }));
+        return b.obj;
+      }
+      var ziel = { api: api }, pa = { kit: KIT, modus: modus };
+      ['erledigt', 'meldung', 'erklaere', 'sage', 'demo'].forEach(function (k) { pa[k] = function () { return ziel.api[k].apply(null, arguments); }; });
+      b.obj = (x.interaktion(box, pa) || {});
+      b.merk = SITZUNG.szenen[key] = { x: x, box: box, obj: b.obj, ziel: ziel };
+      b.ordne(); return b.obj;
+    };
+"""
+
+FRAGE_MERKEN = r"""    if (modus === 'lernen') {  // SeGeL: Antwort und Prüfstand bleiben in der Sitzung erhalten (Hin- und Herschalten)
+      var sk = 'F|' + ANSICHT.teil + '|' + ANSICHT.i + '|' + f.id, merk = SITZUNG.fragen[sk];
+      var merke = function (p) { var alt = SITZUNG.fragen[sk] || {}; SITZUNG.fragen[sk] = { s: E.stand ? E.stand() : null, p: p === undefined ? alt.p : p }; };
+      ['change', 'input', 'click'].forEach(function (ev) { box.addEventListener(ev, function () { merke(); }); });
+      bPruefen.addEventListener('click', function () { if (E.beantwortet()) merke('geprueft'); });
+      bNochmal.addEventListener('click', function () { merke(null); });
+      bLoesung.addEventListener('click', function () { merke('loesung'); });
+      if (merk && E.setze) { E.setze(merk.s); if (merk.p === 'geprueft') setTimeout(function () { bPruefen.click(); }, 0); else if (merk.p === 'loesung') setTimeout(function () { bLoesung.click(); }, 0); }
+    }
+"""
+
+STOPP = r"""      // SeGeL: Eine offene Station hat einen ruhigen „Weiter“-Knopf. Er zeigt, was noch fehlt, statt die Lernenden suchen zu lassen.
+      function stoppText() { return !status.interaktion ? 'Weiter geht es, wenn die Szene geschafft ist' : 'Weiter geht es nach dem Kurz-Check'; }
+      function stopp() {
+        var t = msg('👉 ' + stoppText() + (status.interaktion ? ': Beantworte jede Frage und klicke auf „Prüfen“.' : '. Hier ist die Aufgabe.'), 'warn');
+        var ziel;
+        if (!status.interaktion && b) { ziel = b.el; b.iMeld.innerHTML = ''; b.iMeld.appendChild(t); }
+        else if (checkBox) { ziel = checkBox; checkBox.open = true; var a = checkBox.querySelector('.stopp-text'); if (a) a.remove(); t.classList.add('stopp-text'); checkBox.insertBefore(t, checkBox.children[1] || null); }
+        if (!ziel) return;
+        ziel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        ziel.classList.remove('stopp'); void ziel.offsetWidth; ziel.classList.add('stopp'); setTimeout(function () { ziel.classList.remove('stopp'); }, 4000);
+      }
+      // kein Knopf mit id „weiter“: er führt nicht weiter, sondern zeigt die offene Aufgabe
+      function stoppKnopf(extra) { return el('span', { class: 'stopp-leiste' }, [extra || null, el('button', { type: 'button', class: 'ruhig', html: 'Weiter →', title: 'Zeigt, was noch fehlt', onclick: stopp })]); }
+      function pruefeFertig() {
+"""
+
+TEIL_A = r"""  // SeGeL: Prüfpunkt aus Teil A mit eigener Antwort, Lösung und Erklärung (auswerten() liefert dazu optional antwort, loesung, erklaerung)
+  function teilAErklaerung(p) {
+    var h = '';
+    if (p.antwort !== undefined) h += '<br><span class="klein">Deine Antwort:</span> ' + (p.antwort === '' || p.antwort === null ? '–' : p.antwort);
+    if (p.loesung !== undefined && !p.ok) h += '<br><span class="klein">Richtig:</span> ' + p.loesung;
+    if (p.erklaerung) h += '<br>' + p.erklaerung;
+    return h;
+  }
+  function abgeben() {
+"""
+
+SITZUNG = [
+    ('Sitzung: Speicher für Antworten und Szenen', "  var suLauf = null;      // laufender Versuch der Selbstüberprüfung (nicht gespeichert)\n",
+     "  var suLauf = null;      // laufender Versuch der Selbstüberprüfung (nicht gespeichert)\n" + SITZUNG_VAR),
+    ('Sitzung: Versuch bleibt beim Wechseln der Ansicht', "    if (teil !== 'pruefen' && suLauf && suLauf.phase !== 'fertig') suLauf = null;\n",
+     "    // SeGeL: Ein angefangener Versuch der Selbstüberprüfung bleibt beim Wechseln der Ansicht erhalten.\n"),
+    ('Sitzung: Versuchsnummer', "suLauf = { phase: SU.teilA ? 'A' : 'B', fragen: ziehen(), a: null, w: [] };",
+     "suLauf = { phase: SU.teilA ? 'A' : 'B', fragen: ziehen(), a: null, w: [], nr: ++suNr };"),
+    ('Sitzung: Teil B behält die Antworten',
+     "      suLauf.w = suLauf.fragen.map(function (f, k) { var q = frage(f, 'pruefung', { nr: k + 1 }); c.appendChild(q.el); testHaken.push({ art: 'frage', obj: q }); return q; });\n",
+     "      if (!suLauf.w.length) suLauf.w = suLauf.fragen.map(function (f, k) { return frage(f, 'pruefung', { nr: k + 1 }); });  // SeGeL: Antworten bleiben beim Wechseln\n"
+     "      suLauf.w.forEach(function (q) { c.appendChild(q.el); testHaken.push({ art: 'frage', obj: q }); });\n"),
+    ('Sitzung: Szene bleibt erhalten', "    b.start = function () { b.obj = (x.interaktion(box, api) || {}); b.ordne(); return b.obj; };\n", SZENE_START),
+    ('Sitzung: erledigte Szene merken', "      erledigt: function (t) { if (b.demoLaeuft || modus === 'pruefung') return; iMeld.innerHTML = '';",
+     "      erledigt: function (t) { if (b.demoLaeuft || modus === 'pruefung') return; if (b.merk) b.merk.erledigt = t || 'Erledigt.'; iMeld.innerHTML = '';"),
+    ('Sitzung: Stand Auswahl', "        sperren: function (b) { rows.forEach(function (r) { r.inp.disabled = b; }); },\n",
+     "        stand: function () { return rows.filter(function (r) { return r.inp.checked; }).map(function (r) { return r.x.i; }); },\n"
+     "        setze: function (s) { rows.forEach(function (r) { r.inp.checked = (s || []).indexOf(r.x.i) >= 0; }); },\n"
+     "        sperren: function (b) { rows.forEach(function (r) { r.inp.disabled = b; }); },\n"),
+    ('Sitzung: Stand Zuordnen', "        sperren: function (b) { sels.forEach(function (s) { s.disabled = b; }); },\n",
+     "        stand: function () { return sels.map(function (s) { return s.value; }); },\n"
+     "        setze: function (w) { sels.forEach(function (s, i) { s.value = (w || [])[i] || ''; }); },\n"
+     "        sperren: function (b) { sels.forEach(function (s) { s.disabled = b; }); },\n"),
+    ('Sitzung: Stand Eingabe', "        sperren: function (b) { inp.disabled = b; },\n",
+     "        stand: function () { return inp.value; },\n        setze: function (w) { inp.value = w || ''; },\n        sperren: function (b) { inp.disabled = b; },\n"),
+    ('Sitzung: Stand Hotspot', "        sperren: function (b) { rs.forEach(function (r) { r.setAttribute('aria-disabled', b ? 'true' : 'false'); }); },\n",
+     "        stand: function () { return gew; },\n"
+     "        setze: function (w) { gew = w === undefined ? null : w; rs.forEach(function (r, i) { r.classList.toggle('gewaehlt', i === gew); }); },\n"
+     "        sperren: function (b) { rs.forEach(function (r) { r.setAttribute('aria-disabled', b ? 'true' : 'false'); }); },\n"),
+    ('Sitzung: Frage merkt Antwort', "    api.feedbackNachher = function () {", FRAGE_MERKEN + "    api.feedbackNachher = function () {"),
+    ('Kurz-Check: Stand in der Sitzung', "    var geprueft = {}, richtig = {};\n",
+     "    var kc = SITZUNG.checks[s.id] = SITZUNG.checks[s.id] || { geprueft: {}, richtig: {} }, geprueft = kc.geprueft, richtig = kc.richtig;  // SeGeL: bleibt in der Sitzung\n"),
+    ('Kurz-Check: nur der erste Versuch zählt als „auf Anhieb“', "        geprueft[id] = 1; if (res.score >= 1) richtig[id] = 1;",
+     "        if (!geprueft[id] && res.score >= 1) richtig[id] = 1; geprueft[id] = 1;  // SeGeL: nur der erste Versuch zählt als „auf Anhieb“"),
+    ('Stoppgrund an offener Station', "      function pruefeFertig() {\n", STOPP),
+    ('Stoppgrund in der Fußleiste',
+     "        else if (darfUeberspringen(s)) leiste(ort, null, null, skipKnopf(i));\n        else if (S.uv[s.id] === 0) leiste(ort + ' · Zum Überspringen hat es nicht gereicht: erst die Szene, dann der Kurz-Check.');\n",
+     "        else if (darfUeberspringen(s)) leiste(ort + ' · ' + stoppText(), null, null, stoppKnopf(skipKnopf(i)));\n"
+     "        else if (S.uv[s.id] === 0) leiste(ort + ' · Zum Überspringen hat es nicht gereicht: erst die Szene, dann der Kurz-Check.', null, null, stoppKnopf());\n"),
+    ('Teil A mit Antwort, Lösung, Erklärung (Funktion)', "  function abgeben() {\n", TEIL_A),
+    ('Teil A mit Antwort, Lösung, Erklärung (Abschluss)',
+     "      letzterVersuch.pp.forEach(function (p) { rb.appendChild(el('div', { class: 'msg ' + (p.ok ? 'ok' : 'bad'), html: (p.ok ? '✔ ' : '✘ ') + 'Teil A · ' + esc(p.lz) + ': ' + p.text })); });\n",
+     "      letzterVersuch.pp.forEach(function (p) { rb.appendChild(el('div', { class: 'msg ' + (p.ok ? 'ok' : 'bad'), html: (p.ok ? '✔ ' : '✘ ') + 'Teil A · ' + esc(p.lz) + ': ' + p.text + teilAErklaerung(p) })); });\n"),
+]
+ENGINE += SITZUNG

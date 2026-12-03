@@ -83,6 +83,10 @@ Gegenüber der Kompass-Vorlage (nur im Framework, nie im einzelnen Paket; gepfle
 - zusätzliche Inhaltsprüfungen: richtige Antwort auffällig länger (A11), Wiederholungsfrage ab Station 3 (P10), Verlangtes vorher eingeführt (`erwartet`, A12), genau eine Lücke je Merkblatt-Zeile
 - offene Übungen vor der Selbstüberprüfung beim Namen genannt und verlinkt
 - Tafelbild als ganzer Input oder Mittelteil (`tafel.umfang`), bewusst ohne (`tafel: false`)
+- Antworten, Szenen und ein angefangener Versuch der Selbstüberprüfung bleiben beim Hin- und Herschalten erhalten, solange die Sitzung läuft (nicht in `suspend_data`); Szenen ohne `zuruecksetzen()` bekommen „Szene neu beginnen“
+- offene Station: ruhiger „Weiter“-Knopf in der Fußleiste, der die offene Szene bzw. den Kurz-Check hervorhebt und sagt, was fehlt
+- Kurz-Check: „auf Anhieb richtig“ zählt nur den ersten Versuch je Frage
+- Teil A im Abschluss mit eigener Antwort, Lösung und Erklärung: `auswerten()` liefert je Prüfpunkt optional `antwort`, `loesung` (erscheint bei falscher Antwort) und `erklaerung` (Rechenweg, Begründung). Ohne diese Felder steht dort nur ✔/✘ mit dem Prüfpunkt
 - `paket.py bausteine`; `pruefe_paket.py` prüft zusätzlich Zurücksetzen, Querscrollen, Mischen und liest einen Chromium-Pfad aus `PW_CHROMIUM`
 
 ## In die Lernplattform (ByCS) hochladen
