@@ -64,4 +64,7 @@ input[type=text],input[type=number],textarea,select{background:var(--feld)}
 
 /* Stoppgrund: Stelle, an der es weitergeht, kurz hervorheben (v1.1) */
 .stopp{outline:3px solid var(--warn);outline-offset:4px;border-radius:12px}
+/* Weiter-Knopf mit Stoppgrund: nicht höher als der Überspringen-Link, damit die Fußleiste flach bleibt */
+.stopp-leiste{display:inline-flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.stopp-leiste>button.ruhig{padding-block:.3rem;min-height:36px}
 @media (prefers-reduced-motion:no-preference){.stopp{animation:stopp-puls 1.1s ease-out 3}@keyframes stopp-puls{0%{outline-offset:12px;outline-color:transparent}60%{outline-offset:4px;outline-color:var(--warn)}100%{outline-offset:4px}}}
