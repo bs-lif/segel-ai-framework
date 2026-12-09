@@ -3,8 +3,8 @@
 Zeigt, was sich upstream zwischen zwei Ständen geändert hat, beschränkt auf die
 Dateien, die das Framework übernimmt oder inhaltlich verarbeitet.
 
-  python werkzeuge/abgleich_kompass.py --alt dennismarcbusch/PING@v1.3 \
-      --neu dennismarcbusch/lernpaket-kompass@v1.2 --aus <ordner>
+  python wartung/kompass_abgleich.py --alt dennismarcbusch/lernpaket-kompass@v4.1 \
+      --neu dennismarcbusch/lernpaket-kompass@<neu> --aus <ordner>
 
 Legt in <ordner> je Stand die Dateien ab (alt/, neu/) und je geänderter Datei
 ein .diff; gibt eine Übersicht aus. Braucht die gh-CLI.
